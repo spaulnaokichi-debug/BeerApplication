@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>World Beer Suga ATLAS | 世界50ヶ国・有名ビール図鑑（全150銘柄）</title>
+    <title>World Beer Suga ATLAS | 世界のビール売れ筋 TOP 200 ランキング図鑑</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,11 +19,11 @@
                     },
                     colors: {
                         pub: {
-                            950: '#0a0c10',
-                            900: '#11151c',
-                            850: '#161b24',
-                            800: '#1d2430',
-                            700: '#2a3444',
+                            950: '#0d0b09',
+                            900: '#13100d',
+                            850: '#171310',
+                            800: '#1f1a15',
+                            700: '#2d261f',
                         },
                         amber: {
                             450: '#f59e0b',
@@ -31,7 +31,7 @@
                         }
                     },
                     boxShadow: {
-                        'amber-glow': '0 0 20px -5px rgba(245, 158, 11, 0.25)',
+                        'amber-glow': '0 0 20px -5px rgba(245, 158, 11, 0.28)',
                     }
                 }
             }
@@ -41,6 +41,7 @@
         html, body {
             overflow-x: hidden;
             max-width: 100%;
+            background-color: #0d0b09;
         }
 
         /* カスタムスクロールバー */
@@ -49,42 +50,55 @@
             height: 6px;
         }
         ::-webkit-scrollbar-track {
-            background: #0a0c10;
+            background: #0d0b09;
         }
         ::-webkit-scrollbar-thumb {
-            background: #2a3444;
+            background: #2d261f;
             border-radius: 4px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #d97706;
+            background: #f59e0b;
         }
 
-        /* 1列コンパクト垂直リストレイアウト */
+        /* 1列コンパクト垂直ランキングリスト */
         .beer-list-1col {
             display: flex;
             flex-direction: column;
             gap: 6px;
         }
 
-        /* スマホ幅でも「飲んだ！」まで完全収納される1行レイアウト */
+        /* スマホ幅（360px〜）でもランク・イラスト・銘柄・スタイル・「飲んだ！」ボタンが完全収納される1行レイアウト */
         .beer-row {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             padding: 8px 10px;
             width: 100%;
             box-sizing: border-box;
-            background: linear-gradient(145deg, rgba(29, 36, 48, 0.88) 0%, rgba(17, 21, 28, 0.96) 100%);
-            backdrop-filter: blur(12px);
-            transition: border-color 0.2s ease, background-color 0.2s ease;
+            background: linear-gradient(145deg, rgba(28, 23, 19, 0.94) 0%, rgba(19, 16, 13, 0.98) 100%);
+            transition: border-color 0.2s ease, transform 0.15s ease;
         }
         .beer-row:hover {
-            border-color: rgba(245, 158, 11, 0.55);
+            border-color: rgba(245, 158, 11, 0.6);
+        }
+
+        .rank-badge {
+            min-width: 34px;
+            height: 26px;
+            padding: 0 5px;
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 7px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
         }
 
         .beer-thumb {
-            width: 36px;
-            height: 44px;
+            width: 42px;
+            height: 50px;
             flex-shrink: 0;
         }
 
@@ -94,7 +108,7 @@
         }
 
         .beer-native-title {
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             font-weight: 800;
             line-height: 1.25;
             word-break: break-word;
@@ -102,10 +116,10 @@
         }
 
         .beer-style-pill {
-            font-size: 0.68rem;
+            font-size: 0.66rem;
             line-height: 1.2;
-            padding: 2px 7px;
-            border-radius: 6px;
+            padding: 2px 6px;
+            border-radius: 5px;
             white-space: nowrap;
         }
 
@@ -117,20 +131,6 @@
             white-space: nowrap;
         }
 
-        /* 泡の微細なアニメーション */
-        @keyframes bubbleRise {
-            0% { transform: translateY(0) scale(1); opacity: 0.75; }
-            50% { opacity: 0.95; }
-            100% { transform: translateY(-28px) scale(0.7); opacity: 0; }
-        }
-        .beer-bubble {
-            animation: bubbleRise 3s infinite ease-in;
-        }
-        .beer-bubble:nth-child(2) { animation-delay: 0.8s; }
-        .beer-bubble:nth-child(3) { animation-delay: 1.6s; }
-        .beer-bubble:nth-child(4) { animation-delay: 2.3s; }
-
-        /* モーダルアニメーション */
         @keyframes modalFadeIn {
             from { opacity: 0; transform: scale(0.96) translateY(10px); }
             to { opacity: 1; transform: scale(1) translateY(0); }
@@ -140,45 +140,45 @@
         }
     </style>
 </head>
-<body class="bg-pub-950 text-slate-100 min-h-screen flex flex-col selection:bg-amber-500 selection:text-pub-950">
+<body class="bg-pub-950 text-stone-100 min-h-screen flex flex-col selection:bg-amber-500 selection:text-pub-950">
 
-    <!-- 背景の装飾グラデーション -->
+    <!-- 背景アンバーグロー -->
     <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
         <div class="absolute -top-40 -left-40 w-80 h-80 bg-amber-600/10 rounded-full blur-3xl"></div>
         <div class="absolute top-1/3 -right-40 w-96 h-96 bg-amber-500/5 rounded-full blur-3xl"></div>
     </div>
 
-    <!-- コンパクトヘッダー＆進捗トラッカー -->
-    <header class="sticky top-0 z-30 bg-pub-900/95 backdrop-blur-md border-b border-slate-800/80 shadow-md">
+    <!-- スティッキーヘッダー＆進捗トラッカー -->
+    <header class="sticky top-0 z-30 bg-pub-900/95 backdrop-blur-md border-b border-stone-800/90 shadow-lg">
         <div class="max-w-3xl mx-auto px-3 sm:px-5 py-2.5">
             <div class="flex items-center justify-between gap-2">
-                <!-- ロゴ・タイトル -->
+                <!-- タイトル＆サブタイトル -->
                 <div class="flex items-center gap-2.5 min-w-0">
-                    <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-amber-400 to-amber-700 flex items-center justify-center shadow-amber-glow shrink-0">
+                    <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-amber-glow shrink-0">
                         <svg class="w-5 h-5 text-pub-950" viewBox="0 0 24 24" fill="currentColor">
                             <path d="M4 3h12a1 1 0 0 1 1 1v2h2a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-2v1a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V4a1 1 0 0 1 1-1zm13 5v8h2a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1h-2zM6 6v13a1 1 0 0 0 1 1h7a1 1 0 0 0 1-1V6H6z"/>
                         </svg>
                     </div>
                     <div class="min-w-0">
-                        <h1 class="font-serif text-base sm:text-xl font-bold tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-amber-600 truncate">
+                        <h1 class="font-serif text-base sm:text-xl font-bold tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-amber-500 truncate">
                             World Beer Suga ATLAS
                         </h1>
-                        <p class="text-[11px] text-slate-400 truncate">世界50ヶ国・現地語表記ビール図鑑（150銘柄）</p>
+                        <p class="text-[11px] text-stone-400 truncate">世界のビール売れ筋 TOP 200 ランキング図鑑</p>
                     </div>
                 </div>
 
-                <!-- コンパクト制覇率メーター -->
-                <div class="bg-pub-850 border border-slate-700/70 rounded-xl px-2.5 py-1.5 flex items-center gap-2 shrink-0">
-                    <div class="w-24 sm:w-32">
+                <!-- 0 / 200 飲んだ 進捗メーター -->
+                <div class="bg-pub-850 border border-stone-700/80 rounded-xl px-2.5 py-1.5 flex items-center gap-2 shrink-0">
+                    <div class="w-28 sm:w-36">
                         <div class="flex justify-between items-baseline mb-0.5">
-                            <span class="text-[10px] font-medium text-slate-300">★ 制覇</span>
-                            <span id="progress-text" class="text-[10px] font-bold text-amber-400">0/150 (0%)</span>
+                            <span id="progress-text" class="text-[10px] sm:text-[11px] font-extrabold text-amber-400">0 / 200 飲んだ</span>
+                            <span id="progress-percent" class="text-[10px] font-semibold text-stone-400">0%</span>
                         </div>
-                        <div class="w-full h-1.5 bg-pub-950 rounded-full overflow-hidden border border-slate-800">
-                            <div id="progress-bar" class="h-full bg-gradient-to-r from-amber-600 via-amber-400 to-yellow-300 rounded-full transition-all duration-300" style="width: 0%"></div>
+                        <div class="w-full h-1.5 bg-pub-950 rounded-full overflow-hidden border border-stone-800">
+                            <div id="progress-bar" class="h-full bg-gradient-to-r from-amber-500 via-amber-400 to-emerald-400 rounded-full transition-all duration-300" style="width: 0%"></div>
                         </div>
                     </div>
-                    <button id="reset-progress-btn" title="記録をリセット" class="text-slate-400 hover:text-rose-400 transition-colors p-1 rounded-lg hover:bg-pub-800 shrink-0">
+                    <button id="reset-progress-btn" title="記録をリセット" class="text-stone-400 hover:text-rose-400 transition-colors p-1 rounded-lg hover:bg-pub-800 shrink-0">
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                         </svg>
@@ -188,26 +188,27 @@
         </div>
     </header>
 
-    <!-- コンパクトフィルターバー（リージョン & 4種類のビアスタイルのみ） -->
+    <!-- フィルターバー（リージョン & 4種類のビアスタイル + 飲んだのみピル） -->
     <section class="relative z-20 max-w-3xl mx-auto w-full px-3 sm:px-5 pt-3 pb-1.5">
-        <div class="bg-pub-900/90 border border-slate-800 rounded-xl p-2.5 shadow-lg">
+        <div class="bg-pub-850/95 border border-stone-800 rounded-xl p-2.5 shadow-lg">
             <div class="grid grid-cols-2 gap-2">
-                <!-- リージョンセレクト -->
+                <!-- リージョン -->
                 <div>
-                    <label for="region-select" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">リージョン / REGION</label>
-                    <select id="region-select" class="w-full bg-pub-850 border border-slate-700 text-slate-100 text-xs font-semibold rounded-lg px-2.5 py-2 focus:outline-none focus:border-amber-500">
-                        <option value="all">すべて (50ヶ国)</option>
+                    <label for="region-select" class="block text-[10px] font-bold uppercase tracking-wider text-stone-400 mb-1">リージョン (Region)</label>
+                    <select id="region-select" class="w-full bg-pub-950 border border-stone-700 text-stone-100 text-xs font-semibold rounded-lg px-2.5 py-2 focus:outline-none focus:border-amber-500">
+                        <option value="all">すべて (TOP 200)</option>
+                        <option value="asia">アジア</option>
                         <option value="europe">ヨーロッパ</option>
-                        <option value="asia-oceania">アジア・オセアニア</option>
-                        <option value="americas">北米・中南米</option>
-                        <option value="africa-me">中東・アフリカ</option>
+                        <option value="north-america">北米</option>
+                        <option value="latin-america">中南米</option>
+                        <option value="oceania-mea">オセアニア・中東・アフリカ</option>
                     </select>
                 </div>
 
-                <!-- ビアスタイル（4種類）セレクト -->
+                <!-- ビアスタイル（4分類） -->
                 <div>
-                    <label for="style-select" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">ビアスタイル (4種)</label>
-                    <select id="style-select" class="w-full bg-pub-850 border border-slate-700 text-slate-100 text-xs font-semibold rounded-lg px-2.5 py-2 focus:outline-none focus:border-amber-500">
+                    <label for="style-select" class="block text-[10px] font-bold uppercase tracking-wider text-stone-400 mb-1">ビアスタイル (4分類)</label>
+                    <select id="style-select" class="w-full bg-pub-950 border border-stone-700 text-stone-100 text-xs font-semibold rounded-lg px-2.5 py-2 focus:outline-none focus:border-amber-500">
                         <option value="all">すべて (4スタイル)</option>
                         <option value="lager">ラガー・ピルスナー</option>
                         <option value="ale">エール・IPA</option>
@@ -218,25 +219,30 @@
             </div>
         </div>
 
-        <!-- 件数表示バー -->
+        <!-- 表示件数＆「飲んだのみ」トグルピル -->
         <div class="flex items-center justify-between gap-2 mt-2 px-0.5">
-            <p id="result-count" class="text-[11px] text-slate-400">
-                全 <span class="text-amber-400 font-bold">150</span> 銘柄を表示中
+            <p id="result-count" class="text-[11px] text-stone-400">
+                全 <span class="text-amber-400 font-bold">200</span> 銘柄を表示中
             </p>
-            <span class="text-[10px] text-slate-500">行タップで詳細</span>
+            <div class="flex items-center gap-2">
+                <button type="button" id="only-drank-btn" class="text-[11px] font-bold px-2.5 py-1 rounded-full border border-stone-700 bg-pub-850 text-stone-300 hover:border-emerald-500/60 transition-colors">
+                    ✓ 飲んだのみ
+                </button>
+                <span class="text-[10px] text-stone-500 hidden sm:inline">行タップで詳細</span>
+            </div>
         </div>
     </section>
 
-    <!-- メインコンテンツ：国別1列コンパクトリスト -->
+    <!-- メインコンテンツ：TOP 200 1列コンパクト垂直ランキング -->
     <main class="relative z-10 flex-1 max-w-3xl mx-auto w-full px-3 sm:px-5 py-1.5 pb-14">
-        <div id="beer-grid" class="space-y-3.5">
-            <!-- JavaScriptで動的に国別1列リストが挿入されます -->
+        <div id="beer-list" class="beer-list-1col">
+            <!-- JavaScriptで #1 〜 #200 の1列ランキング行が挿入されます -->
         </div>
 
         <!-- 該当なしメッセージ -->
-        <div id="empty-state" class="hidden text-center py-12 bg-pub-900/50 border border-slate-800/80 rounded-2xl mt-3 px-4">
-            <h3 class="text-sm font-bold text-slate-200 mb-1">条件に一致するビールが見つかりませんでした</h3>
-            <p class="text-xs text-slate-400 mb-4">リージョンやビアスタイルの選択を変更してお試しください。</p>
+        <div id="empty-state" class="hidden text-center py-12 bg-pub-850/70 border border-stone-800 rounded-2xl mt-3 px-4">
+            <h3 class="text-sm font-bold text-stone-200 mb-1">条件に一致するビールが見つかりませんでした</h3>
+            <p class="text-xs text-stone-400 mb-4">リージョン・ビアスタイル・飲んだのみフィルターを変更してお試しください。</p>
             <button id="reset-filters-btn" class="px-4 py-2 bg-amber-500 hover:bg-amber-400 text-pub-950 font-bold text-xs rounded-xl transition-colors">
                 フィルターをリセット
             </button>
@@ -244,18 +250,18 @@
     </main>
 
     <!-- フッター -->
-    <footer class="relative z-10 bg-pub-900 border-t border-slate-800/80 py-5 text-center text-[11px] text-slate-500">
+    <footer class="relative z-10 bg-pub-900 border-t border-stone-800/80 py-5 text-center text-[11px] text-stone-500">
         <div class="max-w-3xl mx-auto px-4">
-            <p class="font-serif text-slate-400 tracking-wider mb-0.5">World Beer Suga ATLAS — 50 COUNTRIES · 150 BEERS</p>
+            <p class="font-serif text-stone-400 tracking-wider mb-0.5">World Beer Suga ATLAS — GLOBAL BEST-SELLING BEERS TOP 200</p>
             <p>お酒は20歳になってから。</p>
         </div>
     </footer>
 
-    <!-- シンプル詳細モーダル -->
+    <!-- テイスティング詳細モーダル -->
     <div id="beer-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5">
         <div id="modal-backdrop" class="fixed inset-0 bg-black/80 backdrop-blur-sm transition-opacity"></div>
-        <div id="modal-content" class="relative z-10 w-full max-w-md bg-pub-900 border border-slate-700/90 rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col modal-animate">
-            <button id="close-modal-btn" class="absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-pub-950/85 hover:bg-amber-500 text-slate-300 hover:text-pub-950 border border-slate-700 flex items-center justify-center transition-all">
+        <div id="modal-content" class="relative z-10 w-full max-w-md bg-pub-850 border border-stone-700/90 rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col modal-animate">
+            <button id="close-modal-btn" class="absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-pub-950/90 hover:bg-amber-500 text-stone-300 hover:text-pub-950 border border-stone-700 flex items-center justify-center transition-all">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
                 </svg>
@@ -267,11 +273,11 @@
     <!-- カスタム確認ダイアログ -->
     <div id="confirm-dialog" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
         <div class="fixed inset-0 bg-black/75 backdrop-blur-xs"></div>
-        <div class="relative z-10 bg-pub-850 border border-slate-700 rounded-2xl p-5 max-w-xs w-full shadow-2xl modal-animate">
-            <h3 class="text-base font-bold text-slate-100 mb-1.5">記録のリセット</h3>
-            <p class="text-xs text-slate-400 mb-5">チェックした「飲んだ！記録（全150銘柄）」をすべてリセットしますか？</p>
+        <div class="relative z-10 bg-pub-850 border border-stone-700 rounded-2xl p-5 max-w-xs w-full shadow-2xl modal-animate">
+            <h3 class="text-base font-bold text-stone-100 mb-1.5">記録のリセット</h3>
+            <p class="text-xs text-stone-400 mb-5">チェックした「飲んだ！記録（全200銘柄）」をすべてリセットしますか？</p>
             <div class="flex justify-end gap-2">
-                <button id="cancel-reset-btn" class="px-3.5 py-2 rounded-xl bg-pub-800 hover:bg-pub-700 text-slate-300 text-xs font-medium transition-colors">
+                <button id="cancel-reset-btn" class="px-3.5 py-2 rounded-xl bg-pub-800 hover:bg-pub-700 text-stone-300 text-xs font-medium transition-colors">
                     キャンセル
                 </button>
                 <button id="confirm-reset-btn" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition-colors">
@@ -283,16 +289,16 @@
 
     <!-- トースト通知 -->
     <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none w-[90%] max-w-sm">
-        <div class="bg-pub-800 border border-amber-500/60 text-slate-100 px-3.5 py-2.5 rounded-xl shadow-2xl flex items-center gap-2.5">
-            <span class="w-5 h-5 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+        <div class="bg-pub-800 border border-amber-500/60 text-stone-100 px-3.5 py-2.5 rounded-xl shadow-2xl flex items-center gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs font-bold shrink-0">✓</span>
             <span id="toast-message" class="text-xs font-medium truncate">記録を更新しました</span>
         </div>
     </div>
 
     <script>
         // ==========================================
-        // 1. 世界50ヶ国（現地語表記 / 日本語表記）× 現地語忠実150銘柄データベース
-        //    ビアスタイルはシンプルに4分類：
+        // 1. 世界ビール売れ筋 TOP 200 ランキングデータベース（#1 〜 #200）
+        //    ビアスタイル4分類：
         //    'lager' -> ラガー・ピルスナー
         //    'ale'   -> エール・IPA
         //    'wheat' -> ホワイトビール
@@ -305,382 +311,325 @@
             stout: 'スタウト・黒ビール'
         };
 
-        const TOP50_COUNTRIES = [
-            { rank: 1, nativeCountry: 'Česko', jpCountry: 'チェコ', flag: '🇨🇿', region: 'europe' },
-            { rank: 2, nativeCountry: 'België · Belgique', jpCountry: 'ベルギー', flag: '🇧🇪', region: 'europe' },
-            { rank: 3, nativeCountry: 'Deutschland', jpCountry: 'ドイツ', flag: '🇩🇪', region: 'europe' },
-            { rank: 4, nativeCountry: 'Éire / Ireland', jpCountry: 'アイルランド', flag: '🇮🇪', region: 'europe' },
-            { rank: 5, nativeCountry: 'United Kingdom', jpCountry: 'イギリス', flag: '🇬🇧', region: 'europe' },
-            { rank: 6, nativeCountry: 'Nederland', jpCountry: 'オランダ', flag: '🇳🇱', region: 'europe' },
-            { rank: 7, nativeCountry: 'Danmark', jpCountry: 'デンマーク', flag: '🇩🇰', region: 'europe' },
-            { rank: 8, nativeCountry: 'Österreich', jpCountry: 'オーストリア', flag: '🇦🇹', region: 'europe' },
-            { rank: 9, nativeCountry: 'Polska', jpCountry: 'ポーランド', flag: '🇵🇱', region: 'europe' },
-            { rank: 10, nativeCountry: 'Україна', jpCountry: 'ウクライナ', flag: '🇺🇦', region: 'europe' },
-            { rank: 11, nativeCountry: 'Lietuva', jpCountry: 'リトアニア', flag: '🇱🇹', region: 'europe' },
-            { rank: 12, nativeCountry: 'Eesti', jpCountry: 'エストニア', flag: '🇪🇪', region: 'europe' },
-            { rank: 13, nativeCountry: 'România', jpCountry: 'ルーマニア', flag: '🇷🇴', region: 'europe' },
-            { rank: 14, nativeCountry: 'Slovensko', jpCountry: 'スロバキア', flag: '🇸🇰', region: 'europe' },
-            { rank: 15, nativeCountry: 'España', jpCountry: 'スペイン', flag: '🇪🇸', region: 'europe' },
-            { rank: 16, nativeCountry: 'Italia', jpCountry: 'イタリア', flag: '🇮🇹', region: 'europe' },
-            { rank: 17, nativeCountry: 'France', jpCountry: 'フランス', flag: '🇫🇷', region: 'europe' },
-            { rank: 18, nativeCountry: 'Portugal', jpCountry: 'ポルトガル', flag: '🇵🇹', region: 'europe' },
-            { rank: 19, nativeCountry: 'Ελλάδα', jpCountry: 'ギリシャ', flag: '🇬🇷', region: 'europe' },
-            { rank: 20, nativeCountry: 'Türkiye', jpCountry: 'トルコ', flag: '🇹🇷', region: 'africa-me' },
-            { rank: 21, nativeCountry: 'Suomi', jpCountry: 'フィンランド', flag: '🇫🇮', region: 'europe' },
-            { rank: 22, nativeCountry: 'Norge', jpCountry: 'ノルウェー', flag: '🇳🇴', region: 'europe' },
-            { rank: 23, nativeCountry: 'Sverige', jpCountry: 'スウェーデン', flag: '🇸🇪', region: 'europe' },
-            { rank: 24, nativeCountry: 'Schweiz · Suisse', jpCountry: 'スイス', flag: '🇨🇭', region: 'europe' },
-            { rank: 25, nativeCountry: 'Magyarország', jpCountry: 'ハンガリー', flag: '🇭🇺', region: 'europe' },
-            { rank: 26, nativeCountry: 'Россия', jpCountry: 'ロシア', flag: '🇷🇺', region: 'europe' },
-            { rank: 27, nativeCountry: '日本', jpCountry: '', flag: '🇯🇵', region: 'asia-oceania' },
-            { rank: 28, nativeCountry: '中国', jpCountry: '', flag: '🇨🇳', region: 'asia-oceania' },
-            { rank: 29, nativeCountry: '대한민국', jpCountry: '韓国', flag: '🇰🇷', region: 'asia-oceania' },
-            { rank: 30, nativeCountry: 'ประเทศไทย', jpCountry: 'タイ', flag: '🇹🇭', region: 'asia-oceania' },
-            { rank: 31, nativeCountry: 'Việt Nam', jpCountry: 'ベトナム', flag: '🇻🇳', region: 'asia-oceania' },
-            { rank: 32, nativeCountry: 'Pilipinas', jpCountry: 'フィリピン', flag: '🇵🇭', region: 'asia-oceania' },
-            { rank: 33, nativeCountry: 'Indonesia', jpCountry: 'インドネシア', flag: '🇮🇩', region: 'asia-oceania' },
-            { rank: 34, nativeCountry: 'भारत / India', jpCountry: 'インド', flag: '🇮🇳', region: 'asia-oceania' },
-            { rank: 35, nativeCountry: 'Singapore', jpCountry: 'シンガポール', flag: '🇸🇬', region: 'asia-oceania' },
-            { rank: 36, nativeCountry: '臺灣', jpCountry: '台湾', flag: '🇹🇼', region: 'asia-oceania' },
-            { rank: 37, nativeCountry: 'Australia', jpCountry: 'オーストラリア', flag: '🇦🇺', region: 'asia-oceania' },
-            { rank: 38, nativeCountry: 'Aotearoa / New Zealand', jpCountry: 'ニュージーランド', flag: '🇳🇿', region: 'asia-oceania' },
-            { rank: 39, nativeCountry: 'United States', jpCountry: 'アメリカ', flag: '🇺🇸', region: 'americas' },
-            { rank: 40, nativeCountry: 'México', jpCountry: 'メキシコ', flag: '🇲🇽', region: 'americas' },
-            { rank: 41, nativeCountry: 'Canada', jpCountry: 'カナダ', flag: '🇨🇦', region: 'americas' },
-            { rank: 42, nativeCountry: 'Brasil', jpCountry: 'ブラジル', flag: '🇧🇷', region: 'americas' },
-            { rank: 43, nativeCountry: 'Argentina', jpCountry: 'アルゼンチン', flag: '🇦🇷', region: 'americas' },
-            { rank: 44, nativeCountry: 'Perú', jpCountry: 'ペルー', flag: '🇵🇪', region: 'americas' },
-            { rank: 45, nativeCountry: 'Colombia', jpCountry: 'コロンビア', flag: '🇨🇴', region: 'americas' },
-            { rank: 46, nativeCountry: 'Chile', jpCountry: 'チリ', flag: '🇨🇱', region: 'americas' },
-            { rank: 47, nativeCountry: 'South Africa', jpCountry: '南アフリカ', flag: '🇿🇦', region: 'africa-me' },
-            { rank: 48, nativeCountry: 'Kenya', jpCountry: 'ケニア', flag: '🇰🇪', region: 'africa-me' },
-            { rank: 49, nativeCountry: 'Nigeria', jpCountry: 'ナイジェリア', flag: '🇳🇬', region: 'africa-me' },
-            { rank: 50, nativeCountry: 'مصر / Egypt', jpCountry: 'エジプト', flag: '🇪🇬', region: 'africa-me' }
-        ];
-
-        // 全150銘柄（各国3銘柄 × 50ヶ国）：現地公式表記・スタイル4分類・ABV・1タグフレーバーノート・1文テイスティングメモ
-        const ALL_150_RAW = {
-            1: [ // Česko
-                ['Plzeňský Prazdroj (Pilsner Urquell)', 'lager', 4.4, 'ザーツホップ香', '1842年誕生、黄金色ピルスナーの世界的原点。'],
-                ['Budějovický Budvar', 'lager', 5.0, 'まろやかモルト', '90日熟成で生まれる気品ある苦味と麦のコク。'],
-                ['Kozel Černý', 'stout', 3.8, '香ばし軽やか黒', 'カラメル麦芽がほのかに香る飲みやすいチェコ黒。']
-            ],
-            2: [ // België · Belgique
-                ['Chimay Bleue (Grande Réserve)', 'stout', 9.0, '芳醇トラピスト', 'ドライフルーツとスパイスが溶け合う修道院濃色ビール。'],
-                ['Duvel', 'ale', 8.5, '華やか黄金エール', '繊細な泡立ちと洋梨・柑橘香を持つ名門ゴールデンエール。'],
-                ['Hoegaarden Witbier', 'wheat', 4.9, '柑橘＆スパイス', 'オレンジピールとコリアンダー香る白ビールの代名詞。']
-            ],
-            3: [ // Deutschland
-                ['Weihenstephaner Hefeweissbier', 'wheat', 5.4, 'バナナ＆クローブ香', '世界最古の醸造所が誇るクリーミーな白ビール。'],
-                ['Paulaner Münchner Hell', 'lager', 4.9, '優しい麦の甘み', 'ミュンヘン伝統の爽やかで飲み飽きない淡色ラガー。'],
-                ["Beck's", 'lager', 4.9, 'シャープな苦味', '北ドイツ・ブレーメン発のキレ味鋭いピルスナー。']
-            ],
-            4: [ // Éire / Ireland
-                ['Guinness Draught', 'stout', 4.2, '濃密クリーミー泡', '焙煎大麦の香ばしさと滑らかな口当たりの漆黒スタウト。'],
-                ["Murphy's Irish Stout", 'stout', 4.0, 'マイルド焙煎香', 'コーク発祥、苦味穏やかでまろやかな黒ビール。'],
-                ["Smithwick's", 'ale', 4.5, 'ルビー色のコク', 'キャラメルモルトが心地よく香る伝統アイリッシュレッド。']
-            ],
-            5: [ // United Kingdom
-                ['BrewDog Punk IPA', 'ale', 5.4, 'トロピカルホップ', 'グレープフルーツ香と鮮烈な苦味が弾けるクラフトIPA。'],
-                ["Fuller's London Pride", 'ale', 4.7, 'ビスケットモルト', '英国パブを象徴する琥珀色の王道イングリッシュエール。'],
-                ["Tennent's Lager", 'lager', 4.0, '爽快クリスプ', 'スコットランドで長く愛される軽快な黄金ラガー。']
-            ],
-            6: [ // Nederland
-                ['Heineken', 'lager', 5.0, 'クリーンな苦味', '独自酵母によるほのかな果実香と爽快なキレ。'],
-                ['Grolsch Premium Pilsner', 'lager', 5.0, '芳醇ホップキレ', '1615年創業の名門が醸すしっかりとした苦味のピルスナー。'],
-                ['Amstel Bier', 'lager', 5.0, 'まろやかバランス', 'アムステルダム発、穏やかな麦芽感が親しまれる定番。']
-            ],
-            7: [ // Danmark
-                ['Carlsberg Pilsner', 'lager', 5.0, '麦芽100%の調和', '純粋酵母培養を生んだコペンハーゲン名門のピルスナー。'],
-                ['Tuborg Grøn', 'lager', 4.6, '軽快スッキリ', '緑のラベルでお馴染み、爽やかで飲みやすい定番。'],
-                ["Mikkeller Drink'in The Sun", 'ale', 0.3, '柑橘アロマ弾ける', '北欧クラフトの先駆者が手がける華やかなホップ香。']
-            ],
-            8: [ // Österreich
-                ['Stiegl-Goldbräu', 'lager', 5.0, '芳醇モルト＆キレ', '1492年創業、ザルツブルクが誇る黄金色の王道ラガー。'],
-                ['Gösser Märzen', 'lager', 5.2, 'アルプスのコク', '豊かな麦の旨みとスッキリした後味の定番メルツェン。'],
-                ['Ottakringer Helles', 'lager', 5.0, '軽やかウィーン風', '音楽の都ウィーンの食卓に寄り添う上品な淡色ラガー。']
-            ],
-            9: [ // Polska
-                ['Żywiec Jasne Pełne', 'lager', 5.6, '力強い麦芽コク', '1856年創業の歴史を持つポーランド名門ラガー。'],
-                ['Tyskie Gronie', 'lager', 5.2, 'まろやか黄金', '優しいモルトの甘みと心地よい苦味の国民的ピルスナー。'],
-                ['Lech Premium', 'lager', 5.0, 'クリスプな喉ごし', '軽快で爽やかなキレが楽しめるポーランド定番。']
-            ],
-            10: [ // Україна
-                ['Оболонь Світле (Obolon)', 'lager', 4.5, 'クリアな飲み口', 'キーウの名門オボロンが醸す爽快な黄金ラガー。'],
-                ['Львівське 1715 (Lvivske)', 'lager', 4.7, '伝統のまろやかさ', '1715年創業、古都リヴィウの歴史を継ぐ定番ラガー。'],
-                ['Чернігівське (Chernihivske)', 'lager', 4.8, '軽快ホップ香', '穏やかな苦味とスッキリした後味の人気銘柄。']
-            ],
-            11: [ // Lietuva
-                ['Švyturys Ekstra', 'lager', 5.2, '豊かな麦芽コク', 'バルト海沿岸クライペダ発の国際受賞ラガー。'],
-                ['Kalnapilis Original', 'lager', 5.0, '爽快ピルスナー', '1902年創業の老舗が誇るバランスの良いピルスナー。'],
-                ['Volfas Engelman Rinktinis', 'lager', 5.2, '芳醇ホップ香り', 'カウナス発、しっかりしたボディと華やかな香り。']
-            ],
-            12: [ // Eesti
-                ['Saku Originaal', 'lager', 4.7, '北欧クリアキレ', '1820年創業、エストニアを代表する爽快ピルスナー。'],
-                ['A. Le Coq Premium', 'lager', 4.7, 'なめらか麦芽感', 'タルトゥの老舗が醸す王室御用達ルーツのラガー。'],
-                ['Põhjala Must Kuld', 'stout', 7.8, '濃厚チョコ＆珈琲', 'バルトクラフト界を牽引する濃密クリーミーポーター。']
-            ],
-            13: [ // România
-                ['Ursus Premium', 'lager', 5.0, 'キレのある苦味', '熊の紋章で親しまれるルーマニアの王道ピルスナー。'],
-                ['Timișoreana', 'lager', 5.0, '穏やか麦芽甘み', '1718年創業、ルーマニア最古の歴史を誇る名門ラガー。'],
-                ['Ciuc Premium', 'lager', 5.0, 'カルパチア湧水', '清らかな水で仕込むクリアで爽快なトランシルヴァニア産。']
-            ],
-            14: [ // Slovensko
-                ['Zlatý Bažant', 'lager', 4.7, '気品ある苦味', '「黄金のキジ」の名を持つスロバキア代表ピルスナー。'],
-                ['Corgoň', 'lager', 4.1, '軽快バランス', 'ニトラ発祥、スッキリ飲みやすい伝統ラガー。'],
-                ['Kelt', 'lager', 4.6, 'まろやか喉ごし', 'スイングトップ瓶でも知られるクリーンな味わい。']
-            ],
-            15: [ // España
-                ['Estrella Galicia', 'lager', 5.5, '華やかホップ苦味', 'ガリシア州発、しっかりとした苦味とキレの名門ラガー。'],
-                ['Mahou Cinco Estrellas', 'lager', 5.5, 'コクとキレの調和', 'マドリードで愛される黄金色の5つ星ラガー。'],
-                ['Alhambra Reserva 1925', 'lager', 6.4, '濃醇カラメル感', 'グラナダ発、深みのあるコクを持つプレミアムラガー。']
-            ],
-            16: [ // Italia
-                ['Peroni Nastro Azzurro', 'lager', 5.1, '柑橘の爽快ドライ', '洗練されたキレと軽やかさを持つイタリアンラガー。'],
-                ['Birra Moretti', 'lager', 4.6, '香ばし麦芽バランス', '口ひげ紳士が目印のイタリア食卓定番ラガー。'],
-                ['Menabrea Bionda', 'lager', 4.8, 'アルプス湧水の気品', 'ピエモンテ州の老舗が醸す上品で繊細なブロンドラガー。']
-            ],
-            17: [ // France
-                ['Kronenbourg 1664', 'lager', 5.0, 'アルザスホップ香', 'フローラルなアロマと繊細な苦味のフランス代表。'],
-                ['Kronenbourg 1664 Blanc', 'wheat', 5.0, 'ピーチ＆柑橘香', 'コリアンダーと果実が香る華やかなフレンチ白ビール。'],
-                ['Fischer Tradition', 'lager', 6.0, '芳醇アルザス麦芽', 'スイングトップ瓶で親しまれるコク豊かな伝統ラガー。']
-            ],
-            18: [ // Portugal
-                ['Super Bock', 'lager', 5.2, '麦芽コク＆キレ', 'ポルトガルを代表する国民的プレミアムラガー。'],
-                ['Sagres', 'lager', 5.0, '爽快ドライ後味', '軽快な苦味で魚介料理と相性抜群の定番ラガー。'],
-                ['Super Bock Stout', 'stout', 5.0, 'ほろ苦カラメル黒', 'ロースト麦芽の香ばしさと優しい甘みのポルトガル黒。']
-            ],
-            19: [ // Ελλάδα
-                ['Mythos', 'lager', 4.7, '地中海の軽快キレ', 'ギリシャ神話の名を冠するリゾート定番ラガー。'],
-                ['Alfa', 'lager', 5.0, 'バランス良い苦味', '1961年誕生、ギリシャで広く愛される定番ピルスナー。'],
-                ['Fix Hellas', 'lager', 5.0, '1864年創業の伝統', 'ギリシャ最古級のルーツを持つクリーンなラガー。']
-            ],
-            20: [ // Türkiye
-                ['Efes Pilsen', 'lager', 5.0, 'スッキリ爽快喉ごし', 'トルコを代表する軽快でクリアなピルスナー。'],
-                ['Bomonti Filtresiz', 'wheat', 4.8, '無濾過の柔らかな濁り', 'イスタンブールの老舗由来のまろやかな無濾過ビール。'],
-                ['Tuborg Gold', 'lager', 5.0, '麦芽100%のコク', 'トルコ国内でも絶大な人気を誇る黄金色ラガー。']
-            ],
-            21: [ // Suomi
-                ['Karhu III', 'lager', 4.6, 'ほどよいコク＆苦味', '「熊」のロゴで親しまれるフィンランド国民的ラガー。'],
-                ['Lapin Kulta', 'lager', 4.5, 'ラップランドの清冽', 'クセが少なくスッキリ飲める北欧ライトラガー。'],
-                ['Koff', 'lager', 4.5, '軽快モルト風味', '赤いラベルでお馴染みのフィンランド定番ラガー。']
-            ],
-            22: [ // Norge
-                ['Nøgne Ø IPA', 'ale', 7.5, '濃密シトラス＆松香', 'ノルウェー・クラフト界のパイオニアが誇る本格IPA。'],
-                ['Ringnes Pilsner', 'lager', 4.7, 'クリアな北欧キレ', 'ノルウェーを代表する伝統の爽快ピルスナー。'],
-                ['Hansa Pilsner', 'lager', 4.7, '優しい麦の甘み', 'ベルゲン発祥の老舗が醸すバランス型ピルスナー。']
-            ],
-            23: [ // Sverige
-                ['Mariestads Export', 'lager', 5.3, '豊かなモルトのコク', 'スウェーデンで高く評価される芳醇エクスポートラガー。'],
-                ['Norrlands Guld', 'lager', 5.3, '澄んだ爽快感', '北欧の自然を感じさせる軽やかな麦芽感のラガー。'],
-                ['Omnipollo Nebuchadnezzar', 'ale', 8.5, '圧倒的ホップアロマ', '独創的レシピで世界を魅了する北欧インペリアルIPA。']
-            ],
-            24: [ // Schweiz · Suisse
-                ['Feldschlösschen Original', 'lager', 4.8, 'アルプスの伝統調和', 'スイスを代表する城の紋章のクラシックラガー。'],
-                ['Appenzeller Quöllfrisch', 'wheat', 4.8, '湧水仕込み無濾過', '自然な濁りと爽やかな麦の香りが魅力の銘酒。'],
-                ['Calanda Glatsch', 'lager', 4.8, '氷点下熟成のキレ', 'グラウビュンデン州発、澄み切った喉ごしのラガー。']
-            ],
-            25: [ // Magyarország
-                ['Dreher Classic', 'lager', 5.0, 'しっかりコク＆キレ', '1854年創業、ハンガリーを代表する名門ラガー。'],
-                ['Soproni', 'lager', 4.5, '軽快で飲みやすい', '西部の街ショプロン発祥の爽快ラガー。'],
-                ['Borsodi', 'lager', 4.5, 'クセのないスッキリ感', '日常の食卓で親しまれるハンガリー定番ラガー。']
-            ],
-            26: [ // Россия
-                ['Балтика №3 (Baltika 3)', 'lager', 4.8, 'クラシックな麦芽感', 'サンクトペテルブルク発の定番クラシックラガー。'],
-                ['Жигулёвское (Zhigulevskoe)', 'lager', 4.5, '素朴で軽快な味わい', '長い歴史を持つ伝統的なスタイルのライトラガー。'],
-                ['Балтика №7 (Baltika 7)', 'lager', 5.4, '芳醇エクスポート', 'まろやかなコクとキレを備えたエクスポートラガー。']
-            ],
-            27: [ // 日本
-                ['アサヒスーパードライ', 'lager', 5.0, '洗練された辛口キレ', 'さらりとした飲み口とキレ味さえる日本定番ピルスナー。'],
-                ['キリン一番搾り', 'lager', 5.0, '澄んだ麦のうまみ', '一番搾り麦汁のみで醸す上品な麦の甘みと調和。'],
-                ['サッポロ生ビール黒ラベル', 'lager', 5.0, '麦のうまみと爽快後味', 'クリーミーな泡と何杯でも飲めるバランスの良さ。']
-            ],
-            28: [ // 中国
-                ['青島ビール (青岛啤酒)', 'lager', 4.7, '崂山名水のクリアキレ', '雑味がなくマイルドな喉ごしで中華料理に最適。'],
-                ['雪花ビール (雪花啤酒)', 'lager', 4.0, '超軽快ライト喉ごし', '非常に軽やかでクセがなく気軽に楽しめる国民的ラガー。'],
-                ['燕京ビール (燕京啤酒)', 'lager', 4.5, '北京の爽快ピルスナー', 'すっきりとした飲み口と軽快な苦味の定番。']
-            ],
-            29: [ // 대한민국
-                ['카스 프레시 (Cass Fresh)', 'lager', 4.5, '鮮度追求の爽快キレ', 'クリアでライトな喉ごしがチメクにぴったりの定番。'],
-                ['테라 (Terra)', 'lager', 4.6, 'リアル炭酸の刺激', '力強い炭酸の爽快感と麦芽バランスが焼肉と好相性。'],
-                ['하이트 (Hite)', 'lager', 4.5, '氷点下濾過の澄んだ味', '雑味を抑えたクリーンで飲みやすい韓国定番ラガー。']
-            ],
-            30: [ // ประเทศไทย
-                ['Singha (สิงห์)', 'lager', 5.0, '王室公認の力強い苦味', 'しっかりした麦芽感でスパイシー料理に負けない定番。'],
-                ['Chang (ช้าง)', 'lager', 5.0, 'まろやか＆スッキリ', '象のロゴで親しまれるタイの国民的ラガー。'],
-                ['Leo (ลีโอ)', 'lager', 5.0, '軽快で飲みやすい', 'タイ国内で高い人気を誇る爽快ライトラガー。']
-            ],
-            31: [ // Việt Nam
-                ['Bia Saigon Special', 'lager', 4.9, '麦芽100%の爽快キレ', 'ホーチミンの名門が醸すさらりとしたプレミアムラガー。'],
-                ['Bia Hà Nội', 'lager', 4.2, '北部ハノイの軽快味', 'クセがなくゴクゴク飲める爽やかなピルスナー。'],
-                ['333 Export', 'lager', 5.3, '南国の軽快喉ごし', 'ほのかな甘みとスッキリしたキレのベトナム定番。']
-            ],
-            32: [ // Pilipinas
-                ['San Miguel Pale Pilsen', 'lager', 5.0, '1890年誕生の伝統苦味', '東南アジア最古級のルーツを持つ麦芽豊かなピルスナー。'],
-                ['Red Horse Beer', 'lager', 8.0, '濃厚ストロングコク', '力強い飲みごたえとキレが特徴のストロングラガー。'],
-                ['San Mig Light', 'lager', 5.0, '軽快ライト喉ごし', 'スッキリ飲める設計で食事と合わせやすい人気銘柄。']
-            ],
-            33: [ // Indonesia
-                ['Bintang Pilsener', 'lager', 4.7, '南国リゾートの爽快キレ', 'バリ島をはじめリゾートで愛される定番ピルスナー。'],
-                ['Bali Hai Premium', 'lager', 4.9, 'クリーンな麦芽バランス', '軽快な飲み口と爽やかな後味のプレミアムラガー。'],
-                ['Anker Bir', 'lager', 4.8, 'スッキリ伝統ラガー', 'クセが少なくインドネシア料理に寄り添う定番。']
-            ],
-            34: [ // भारत / India
-                ['Kingfisher Premium', 'lager', 4.8, '軽快クリスプ喉ごし', 'インドを代表する国民的プレミアムラガー。'],
-                ['Bira 91 White', 'wheat', 4.7, 'シトラス香る白ビール', '小麦のまろやかさと柑橘の爽やかさが魅力のモダン白系。'],
-                ['Haywards 5000', 'lager', 7.0, '力強い麦芽ボディ', 'しっかりとした飲みごたえで人気のストロングラガー。']
-            ],
-            35: [ // Singapore
-                ['Tiger Beer', 'lager', 5.0, '熱帯に映える爽快キレ', '1932年誕生、アジアを代表する国際派ラガー。'],
-                ['ABC Extra Stout', 'stout', 6.8, '濃厚ローストコク', 'スパイシーな香りと深みのある味わいのアジア定番黒。'],
-                ['Archipelago', 'ale', 4.5, 'トロピカルクラフト', 'シンガポール発クラフトの爽やかなホップアロマ。']
-            ],
-            36: [ // 臺灣
-                ['台灣啤酒 金牌 (Taiwan Beer Gold Medal)', 'lager', 4.5, '蓬莱米仕込みのまろやかさ', '驚くほどスッキリした飲み口で台湾料理に最適。'],
-                ['台灣啤酒 18天 (18 Days)', 'lager', 4.5, '賞味18日のフレッシュ感', '鮮度重視で華やかな麦の風味が楽しめる生ラガー。'],
-                ['Kavalan Beer', 'ale', 5.0, '芳醇モルト＆ホップ', '名門蒸溜所ブランドが手がける香り豊かなクラフト。']
-            ],
-            37: [ // Australia
-                ['Victoria Bitter (VB)', 'lager', 4.9, '力強い苦味とキレ', 'オージーが愛するしっかりしたコクの国民的ラガー。'],
-                ['Carlton Draught', 'lager', 4.6, 'フレッシュで滑らか', 'メルボルン発、クリーンで飲みやすい定番ドラフト。'],
-                ['Coopers Pale Ale', 'ale', 4.5, '自然発泡のフルーティーさ', '瓶内二次発酵による柔らかな濁りと果実香の名門エール。']
-            ],
-            38: [ // Aotearoa / New Zealand
-                ['Steinlager Classic', 'lager', 5.0, 'グリーンホップのキレ', 'NZを代表する緑瓶のクリーンなプレミアムラガー。'],
-                ["Speight's Gold Medal Ale", 'ale', 4.0, '南島ダニーデンの伝統', 'マイルドなモルト感で親しまれるクラシックエール。'],
-                ['Tuatara APA', 'ale', 5.8, 'NZホップの柑橘アロマ', '華やかなトロピカル＆シトラス香が弾けるクラフトAPA。']
-            ],
-            39: [ // United States
-                ['Budweiser', 'lager', 5.0, 'ぶなの木熟成の軽快キレ', 'クリーンで飲みやすいアメリカンラガーの代名詞。'],
-                ['Sierra Nevada Pale Ale', 'ale', 5.6, 'カスケードホップの柑橘香', 'アメリカン・クラフトの原点となった王道ペールエール。'],
-                ['Samuel Adams Boston Lager', 'lager', 5.0, '豊かなモルト＆ホップ', 'ボストン発、芳醇なコクと気品ある苦味のアンバーラガー。']
-            ],
-            40: [ // México
-                ['Modelo Especial', 'lager', 4.4, 'まろやか黄金ピルスナー', '爽やかなホップ感と軽快な余韻が魅力の人気ラガー。'],
-                ['Corona Extra', 'lager', 4.5, 'ライムが映える超軽快味', '太陽の下で楽しむクリーンでドライな定番ビール。'],
-                ['Pacífico Clara', 'lager', 4.5, '太平洋岸の爽やかピルスナー', 'マサトラン発祥、シーフードと好相性の軽快ラガー。']
-            ],
-            41: [ // Canada
-                ['Molson Canadian', 'lager', 5.0, '清冽な水の爽快ラガー', 'クセがなくスッキリとした飲み口のカナダ代表。'],
-                ['Labatt Blue', 'lager', 5.0, 'クリーンなピルスナー', '爽やかなホップの風味と軽やかなボディの定番。'],
-                ['Moosehead Lager', 'lager', 5.0, '独立系老舗のバランス味', '1867年創業、黄金色の輝きとキレを持つ伝統ラガー。']
-            ],
-            42: [ // Brasil
-                ['Brahma Chopp', 'lager', 4.8, '1888年創業の王道軽快味', 'バランスの取れた爽やかなキレのブラジル定番ラガー。'],
-                ['Skol', 'lager', 4.7, '超ライトで爽快喉ごし', 'カーニバルやビーチで親しまれる軽快ライトラガー。'],
-                ['Antarctica Original', 'lager', 5.0, 'まろやかクラシックラガー', '伝統のレシピで愛されるコクとキレのバランス型。']
-            ],
-            43: [ // Argentina
-                ['Quilmes Clásica', 'lager', 4.9, 'アルゼンチンの国民的キレ', '1890年誕生、アサード（肉料理）に最適な爽快ラガー。'],
-                ['Patagonia Amber Lager', 'lager', 4.5, '香ばしカラメルモルト', 'パタゴニアの自然をイメージした琥珀色アンバーラガー。'],
-                ['Andes Origen Roja', 'lager', 5.1, 'アンデスの芳醇レッド', 'ほのかなロースト感とまろやかなコクの赤褐色ラガー。']
-            ],
-            44: [ // Perú
-                ['Cristal', 'lager', 5.0, 'ペルー定番の爽快ラガー', '軽やかでクリーンな飲み口で現地料理に寄り添う一杯。'],
-                ['Cusqueña Dorada', 'lager', 5.0, '麦芽100%の黄金コク', 'アンデスの高地をイメージした芳醇プレミアムラガー。'],
-                ['Pilsen Callao', 'lager', 5.0, '1863年創業の最古級伝統', 'バランスの取れた苦味とキレを持つペルーの老舗銘柄。']
-            ],
-            45: [ // Colombia
-                ['Club Colombia Dorada', 'lager', 4.7, '厳選麦芽のプレミアム感', '上品なコクと爽やかな苦味が調和したゴールドラガー。'],
-                ['Águila', 'lager', 4.0, '鷲の紋章の軽快喉ごし', '熱帯の気候にぴったりの爽快なコロンビア定番。'],
-                ['Poker', 'lager', 4.0, '親しみやすいスッキリ味', 'クセがなく気軽に楽しめる国民的ライトラガー。']
-            ],
-            46: [ // Chile
-                ['Cristal (Chile)', 'lager', 4.6, 'チリ定番の軽快ラガー', 'スッキリとした飲み口で魚介や肉料理に合う定番。'],
-                ['Escudo', 'lager', 5.0, 'しっかり麦芽コク＆キレ', '盾の紋章が目印、飲みごたえのあるチリアンラガー。'],
-                ['Kunstmann Torobayo', 'ale', 5.0, '琥珀色の芳醇ペールエール', '南部バルディビアの名門クラフトが醸す香ばしいエール。']
-            ],
-            47: [ // South Africa
-                ['Castle Lager', 'lager', 5.0, '1895年誕生の王道ラガー', 'ほどよい苦味とスッキリしたキレの南アフリカ代表。'],
-                ['Black Label', 'lager', 5.5, '力強いモルト＆シャープ感', 'しっかりとした飲みごたえで人気の国際受賞ラガー。'],
-                ['Windhoek Lager', 'lager', 4.0, '純粋令準拠のクリーン味', '麦芽・ホップ・水のみで醸す爽快な南部アフリカ定番。']
-            ],
-            48: [ // Kenya
-                ['Tusker Lager', 'lager', 4.2, '東アフリカを代表する爽快味', '象のラベルでお馴染み、ケニア産大麦のクリーンラガー。'],
-                ['White Cap Lager', 'lager', 4.2, 'キリマンジャロの雪冠', 'まろやかな麦芽感と軽快な喉ごしの伝統ラガー。'],
-                ['Balozi Lager', 'lager', 4.2, '麦芽100%のピュアなキレ', '砂糖不使用でスッキリ仕上げたモルト100%ラガー。']
-            ],
-            49: [ // Nigeria
-                ['Star Lager', 'lager', 5.1, 'ナイジェリア初の国民的ラガー', '1949年誕生、明るく爽快なキレの定番ラガー。'],
-                ['Gulder', 'lager', 5.2, 'しっかりコクの黄金ラガー', '豊かな風味とキレのある後味で人気のプレミアム系。'],
-                ['Trophy Lager', 'lager', 5.0, 'まろやかバランスラガー', '親しみやすい飲み口で広く愛される定番銘柄。']
-            ],
-            50: [ // مصر / Egypt
-                ['Stella (ستيلا)', 'lager', 4.5, '1897年誕生のエジプト定番', 'ナイルの恵みとともに愛される軽快ピルスナー。'],
-                ['Sakara Gold (سقارة)', 'lager', 4.0, 'スッキリ黄金ライトラガー', 'クセがなく爽やかに楽しめるエジプト人気ラガー。'],
-                ['Meister Max', 'lager', 8.0, '濃厚ストロングラガー', 'しっかりとした飲みごたえを持つストロング銘柄。']
-            ]
+        const COUNTRIES = {
+            CN: { flag: '🇨🇳', label: '中国', region: 'asia' },
+            US: { flag: '🇺🇸', label: 'アメリカ', region: 'north-america' },
+            NL: { flag: '🇳🇱', label: 'オランダ', region: 'europe' },
+            MX: { flag: '🇲🇽', label: 'メキシコ', region: 'latin-america' },
+            BR: { flag: '🇧🇷', label: 'ブラジル', region: 'latin-america' },
+            BE: { flag: '🇧🇪', label: 'ベルギー', region: 'europe' },
+            IE: { flag: '🇮🇪', label: 'アイルランド', region: 'europe' },
+            JP: { flag: '🇯🇵', label: '日本', region: 'asia' },
+            DK: { flag: '🇩🇰', label: 'デンマーク', region: 'europe' },
+            DE: { flag: '🇩🇪', label: 'ドイツ', region: 'europe' },
+            SG: { flag: '🇸🇬', label: 'シンガポール', region: 'asia' },
+            IT: { flag: '🇮🇹', label: 'イタリア', region: 'europe' },
+            CO: { flag: '🇨🇴', label: 'コロンビア', region: 'latin-america' },
+            PE: { flag: '🇵🇪', label: 'ペルー', region: 'latin-america' },
+            IN: { flag: '🇮🇳', label: 'インド', region: 'asia' },
+            ZA: { flag: '🇿🇦', label: '南アフリカ', region: 'oceania-mea' },
+            KR: { flag: '🇰🇷', label: '韓国', region: 'asia' },
+            CZ: { flag: '🇨🇿', label: 'チェコ', region: 'europe' },
+            GB: { flag: '🇬🇧', label: 'イギリス', region: 'europe' },
+            AU: { flag: '🇦🇺', label: 'オーストラリア', region: 'oceania-mea' },
+            ES: { flag: '🇪🇸', label: 'スペイン', region: 'europe' },
+            PT: { flag: '🇵🇹', label: 'ポルトガル', region: 'europe' },
+            FR: { flag: '🇫🇷', label: 'フランス', region: 'europe' },
+            NO: { flag: '🇳🇴', label: 'ノルウェー', region: 'europe' },
+            SE: { flag: '🇸🇪', label: 'スウェーデン', region: 'europe' },
+            FI: { flag: '🇫🇮', label: 'フィンランド', region: 'europe' },
+            PL: { flag: '🇵🇱', label: 'ポーランド', region: 'europe' },
+            AT: { flag: '🇦🇹', label: 'オーストリア', region: 'europe' },
+            CH: { flag: '🇨🇭', label: 'スイス', region: 'europe' },
+            SK: { flag: '🇸🇰', label: 'スロバキア', region: 'europe' },
+            HU: { flag: '🇭🇺', label: 'ハンガリー', region: 'europe' },
+            RO: { flag: '🇷🇴', label: 'ルーマニア', region: 'europe' },
+            BG: { flag: '🇧🇬', label: 'ブルガリア', region: 'europe' },
+            HR: { flag: '🇭🇷', label: 'クロアチア', region: 'europe' },
+            RS: { flag: '🇷🇸', label: 'セルビア', region: 'europe' },
+            GR: { flag: '🇬🇷', label: 'ギリシャ', region: 'europe' },
+            TR: { flag: '🇹🇷', label: 'トルコ', region: 'oceania-mea' },
+            RU: { flag: '🇷🇺', label: 'ロシア', region: 'europe' },
+            UA: { flag: '🇺🇦', label: 'ウクライナ', region: 'europe' },
+            LT: { flag: '🇱🇹', label: 'リトアニア', region: 'europe' },
+            EE: { flag: '🇪🇪', label: 'エストニア', region: 'europe' },
+            LV: { flag: '🇱🇻', label: 'ラトビア', region: 'europe' },
+            CA: { flag: '🇨🇦', label: 'カナダ', region: 'north-america' },
+            AR: { flag: '🇦🇷', label: 'アルゼンチン', region: 'latin-america' },
+            DO: { flag: '🇩🇴', label: 'ドミニカ共和国', region: 'latin-america' },
+            NZ: { flag: '🇳🇿', label: 'ニュージーランド', region: 'oceania-mea' }
         };
 
-        // 150銘柄配列の構築
-        function buildAll150Beers() {
-            const list = [];
-            for (const c of TOP50_COUNTRIES) {
-                const entries = ALL_150_RAW[c.rank] || [];
-                entries.forEach((entry, idx) => {
-                    const [nativeName, styleCategory, abv, flavorTag, shortNote] = entry;
-                    const isStout = styleCategory === 'stout';
-                    const isWheat = styleCategory === 'wheat';
-                    const isAle = styleCategory === 'ale';
+        // [nativeName, countryCode, styleCategory, abv, flavorTag, pairing] — 全200銘柄ユニーク
+        const RAW_TOP_200 = [
+            ['雪花啤酒 (Snow Beer)', 'CN', 'lager', 4.0, '世界販売量No.1・超軽快キレ', '餃子・火鍋・麻婆豆腐'],
+            ['Bud Light', 'US', 'lager', 4.2, '米国最人気ライトラガー', 'バッファローウィング・ピザ'],
+            ['Budweiser', 'US', 'lager', 5.0, 'ぶなの木熟成の王道キレ', 'ハンバーガー・BBQリブ'],
+            ['Heineken', 'NL', 'lager', 5.0, '世界190ヶ国で愛される爽快苦味', 'ゴーダチーズ・フライドポテト'],
+            ['Corona Extra', 'MX', 'lager', 4.5, 'ライムが映える太陽のライトラガー', 'タコス・セビーチェ'],
+            ['Skol', 'BR', 'lager', 4.7, '南米屈指の超爽快ライトラガー', 'シュラスコ・フェイジョアーダ'],
+            ['青岛啤酒 (Tsingtao)', 'CN', 'lager', 4.7, '崂山名水仕込みのクリーン喉ごし', '小籠包・北京ダック'],
+            ['Brahma', 'BR', 'lager', 4.8, '1888年創業ブラジル王道ラガー', 'リングイッサ・揚げキャッサバ'],
+            ['燕京啤酒 (Yanjing Beer)', 'CN', 'lager', 4.5, '北京発の爽快ピルスナー', '羊肉の串焼き・炒飯'],
+            ['哈尔滨啤酒 (Harbin Beer)', 'CN', 'lager', 4.3, '1900年創業中国最古の軽快ラガー', '水餃子・酢豚'],
+            ['Modelo Especial', 'MX', 'lager', 4.4, 'まろやか黄金ピルスナー', 'カルニータス・ナチョス'],
+            ['Coors Light', 'US', 'lager', 4.2, 'ロッキー山脈の氷点下濾過キレ', 'ホットドッグ・チリコンカン'],
+            ['Michelob ULTRA', 'US', 'lager', 4.2, '低糖質でクリーンな現代ラガー', 'グリルチキン・シーザーサラダ'],
+            ['Stella Artois', 'BE', 'lager', 5.0, 'ルーヴェン発の気品あるピルスナー', 'ムール貝の白ワイン蒸し'],
+            ['Guinness Draught', 'IE', 'stout', 4.2, '濃密クリーミー泡の漆黒スタウト', 'フィッシュ＆チップス・生牡蠣'],
+            ['アサヒスーパードライ (Asahi Super Dry)', 'JP', 'lager', 5.0, '洗練された辛口キレ味', '唐揚げ・焼き鳥・寿司'],
+            ['Miller Lite', 'US', 'lager', 4.2, '元祖アメリカン・ライトピルスナー', 'ナチョス・プルドポーク'],
+            ['Carlsberg Pilsner', 'DK', 'lager', 5.0, '麦芽100%の調和と気品', 'スモーブロー・ミートボール'],
+            ['キリン一番搾り (Kirin Ichiban)', 'JP', 'lager', 5.0, '一番搾り麦汁の澄んだうまみ', '枝豆・天ぷら・刺身'],
+            ["Beck's", 'DE', 'lager', 4.9, '北ドイツ発のシャープな苦味', 'カリーヴルスト・プレッツェル'],
+            ['Tiger Beer', 'SG', 'lager', 5.0, '熱帯に映えるアジア代表ラガー', '海南鶏飯・チリクラブ'],
+            ['Peroni Nastro Azzurro', 'IT', 'lager', 5.1, '柑橘の爽快ドライイタリアン', 'マルゲリータピザ・生ハム'],
+            ['Águila', 'CO', 'lager', 4.0, '鷲の紋章の軽快コロンビア定番', 'エンパナーダ・アレパ'],
+            ['Cristal (Perú)', 'PE', 'lager', 5.0, 'ペルー国民に愛される爽快ラガー', 'ロモ・サルタード・セビーチェ'],
+            ['Kingfisher Premium', 'IN', 'lager', 4.8, 'カレーに寄り添う軽快クリスプ', 'タンドリーチキン・サモサ'],
+            ['Busch Light', 'US', 'lager', 4.1, '軽やかで飲みやすい定番ラガー', 'グリルバーガー・オニオンリング'],
+            ['Natural Light', 'US', 'lager', 4.2, 'すっきり爽快ライトラガー', 'プレッツェル・ポテトチップス'],
+            ['Castle Lager', 'ZA', 'lager', 5.0, '1895年誕生の南アフリカ王道', 'ブライ（BBQ）・ビルトン'],
+            ['Kaiser', 'BR', 'lager', 4.5, 'キレのあるブラジル定番ピルスナー', 'コシーニャ・パステル'],
+            ['Itaipava', 'BR', 'lager', 4.5, 'クリアで飲みやすい南米ラガー', 'フェイジョアーダ・フライドフィッシュ'],
+            ['Antarctica Original', 'BR', 'lager', 5.0, 'まろやかモルトのクラシックラガー', 'ピッカーニャステーキ'],
+            ['Tecate', 'MX', 'lager', 4.5, '塩とライムが似合うメキシカン定番', 'ファヒータ・ケサディーヤ'],
+            ['Sol', 'MX', 'lager', 4.5, '太陽の名を持つ超軽快ラガー', 'フィッシュタコス・ワカモレ'],
+            ['Victoria (México)', 'MX', 'lager', 4.0, '香ばしモルトのウィーン風ラガー', 'モーレ・ポブラーノ・カルネアサダ'],
+            ['Dos Equis XX Lager', 'MX', 'lager', 4.2, 'クリスプで爽快なメキシカンラガー', 'エンチラーダ・トスターダ'],
+            ['Pacífico Clara', 'MX', 'lager', 4.5, '太平洋岸マサトランの爽快味', 'エビのセビーチェ・焼き魚'],
+            ['サッポロ生ビール黒ラベル (Sapporo Draft)', 'JP', 'lager', 5.0, '麦のうまみと爽やかな後味', 'ジンギスカン・餃子'],
+            ['サントリー ザ・プレミアム・モルツ', 'JP', 'lager', 5.5, '華やかな香りと深いコク', 'ローストビーフ・すき焼き'],
+            ['카스 프레시 (Cass Fresh)', 'KR', 'lager', 4.5, '鮮度追求の爽快炭酸キレ', 'ヤンニョムチキン・サムギョプサル'],
+            ['테라 (Terra)', 'KR', 'lager', 4.6, 'リアル炭酸の力強い喉ごし', '韓国焼肉・チヂミ'],
+            ['Plzeňský Prazdroj (Pilsner Urquell)', 'CZ', 'lager', 4.4, '1842年誕生ピルスナーの原点', 'グラーシュ・ローストポーク'],
+            ['Velkopopovický Kozel', 'CZ', 'lager', 4.6, '雄ヤギ紋章のまろやかチェコビール', 'シュニッツェル・ソーセージ'],
+            ['Staropramen', 'CZ', 'lager', 5.0, 'プラハ発のバランス良いホップ苦味', 'スヴィーチコヴァー・チーズフライ'],
+            ['Gambrinus', 'CZ', 'lager', 4.3, 'チェコ国内で圧倒的人気の軽快味', 'ポークナックル・ザワークラウト'],
+            ['Radegast Ryze Hořká 12', 'CZ', 'lager', 5.1, 'モラヴィア地方の本格派ビター', 'グリルソーセージ・ポテトパンケーキ'],
+            ['Krušovice Královské', 'CZ', 'lager', 4.2, '1581年創業王室ゆかりの銘酒', '鴨のロースト・クネドリーキ'],
+            ['Budějovický Budvar', 'CZ', 'lager', 5.0, '90日熟成の気品あるモルトコク', 'ローストビーフ・熟成チーズ'],
+            ['Bernard Světlý Ležák', 'CZ', 'lager', 4.9, '非加熱・無濾過の芳醇チェコラガー', 'スモークチーズ・グリルチキン'],
+            ['Paulaner Münchner Hell', 'DE', 'lager', 4.9, 'ミュンヘン伝統の優しい麦の甘み', 'ヴァイスヴルスト・プレッツェル'],
+            ['Erdinger Weißbier', 'DE', 'wheat', 5.3, '瓶内二次発酵のきめ細かい白ビール', '白ソーセージ・サラダ'],
+            ['Franziskaner Weissbier', 'DE', 'wheat', 5.0, 'バナナ＆クローブ香る濃密白ビール', 'ローストチキン・カマンベール'],
+            ['Krombacher Pils', 'DE', 'lager', 4.8, '天然湧水仕込みのドイツ定番ピルス', 'ブラートヴルスト・ジャーマンポテト'],
+            ['Bitburger Premium Pils', 'DE', 'lager', 4.8, '「Bitte ein Bit」のキレ味鋭い苦味', 'シュニッツェル・ザワークラウト'],
+            ['Warsteiner Premium Verum', 'DE', 'lager', 4.8, '軟水仕込みの軽やかで上品なピルス', '白身魚のムニエル・アスパラガス'],
+            ['Veltins Pilsener', 'DE', 'lager', 4.8, 'フレッシュなホップ香る正統派ピルス', 'ポークソテー・ハードチーズ'],
+            ['Radeberger Pilsner', 'DE', 'lager', 4.8, 'ドレスデン発ザクセン王室御用達', 'ザウアーブラーテン・ソーセージ'],
+            ['Augustiner Lagerbier Hell', 'DE', 'lager', 5.2, '1328年創業ミュンヘン最古の極上ヘレス', 'シュヴァイネハクセ・ラディッシュ'],
+            ['Hofbräu Original', 'DE', 'lager', 5.1, 'オクトーバーフェスト名門の爽快ラガー', 'ローストポーク・プレッツェル'],
+            ['Löwenbräu Original', 'DE', 'lager', 5.2, '獅子の紋章が誇る力強い麦芽コク', 'グリルソーセージ・フライドポテト'],
+            ['Spaten Münchner Hell', 'DE', 'lager', 5.2, '世界初のヘレススタイルを生んだ名門', '白ソーセージ・ポテトサラダ'],
+            ['Jever Pilsener', 'DE', 'lager', 4.9, '北ドイツ特有の強烈でドライな苦味', '北海のニシン料理・スモークサーモン'],
+            ['Köstritzer Schwarzbier', 'DE', 'stout', 4.8, 'ロースト麦芽香る洗練された黒ビール', 'ローストダック・ダークチョコ'],
+            ['Schöfferhofer Weizen', 'DE', 'wheat', 5.0, '軽やかでフルーティーな都会派白ビール', 'グリルサーモン・フルーツタルト'],
+            ['Oettinger Pils', 'DE', 'lager', 4.7, 'ドイツ国内販売量上位の定番ピルス', 'フライドチキン・ソーセージ'],
+            ['Holsten Pilsener', 'DE', 'lager', 4.8, 'ハンブルク発のすっきりドライピルス', 'フィッシュバーガー・エビフライ'],
+            ['Leffe Blonde', 'BE', 'ale', 6.6, 'バニラとクローブ香る修道院エール', 'ローストポーク・ウォッシュチーズ'],
+            ['Hoegaarden Witbier', 'BE', 'wheat', 4.9, 'オレンジピール＆コリアンダーの白ビール', '白身魚のカルパッチョ・サラダ'],
+            ['Duvel', 'BE', 'ale', 8.5, '華やかな洋梨アロマのゴールデンエール', 'ムール貝・フリッツ'],
+            ['Chimay Bleue', 'BE', 'stout', 9.0, '芳醇な果実とスパイスのトラピスト濃色', 'ビーフシチュー・ブルーチーズ'],
+            ['Westmalle Tripel', 'BE', 'ale', 9.5, 'トリペルスタイルの世界基準となる名酒', '仔牛のソテー・コンテチーズ'],
+            ['Orval', 'BE', 'ale', 6.2, 'ドライホッピング＆野生酵母の複雑香', '熟成ハードチーズ・パテ'],
+            ['Trappistes Rochefort 10', 'BE', 'stout', 11.3, 'カカオとプラムが溶け合う濃密修道院ビール', 'ジビエ料理・フォンダンショコラ'],
+            ['Delirium Tremens', 'BE', 'ale', 8.5, 'ピンクの象が目印のスパイシーストロング', 'グリルチキン・スパイシー料理'],
+            ['Jupiler', 'BE', 'lager', 5.2, 'ベルギー国内シェアNo.1の爽快ピルス', 'ベルギーワッフル・フリッツ'],
+            ['Maes Pils', 'BE', 'lager', 5.2, 'ホップの風味が際立つベルギー定番ピルス', 'カルボナード・チーズコロッケ'],
+            ['Vedett Extra White', 'BE', 'wheat', 4.7, '爽快シトラス弾けるモダン白ビール', 'セビーチェ・カプレーゼ'],
+            ['Lindemans Kriek', 'BE', 'ale', 3.5, 'さくらんぼ果汁の甘酸っぱいランビック', '生ハム・レアチーズケーキ'],
+            ['La Chouffe', 'BE', 'ale', 8.0, 'コリアンダーと柑橘香るアルデンヌの名酒', 'ローストダック・ハーブソーセージ'],
+            ['Pauwel Kwak', 'BE', 'ale', 8.4, 'キャラメルモルトの甘みと琥珀色の輝き', 'スペアリブ・キャラメルナッツ'],
+            ['Grimbergen Blonde', 'BE', 'ale', 6.7, 'フェニックス紋章のフルーティー修道院エール', 'チキンフリカッセ・ブリーチーズ'],
+            ['Affligem Blond', 'BE', 'ale', 6.8, '1074年ルーツの穏やかで華やかなブロンド', 'サーモングリル・クリームパスタ'],
+            ['BrewDog Punk IPA', 'GB', 'ale', 5.4, 'トロピカル＆グレープフルーツ香の革命IPA', 'スパイシータコス・ブルーチーズバーガー'],
+            ["Foster's Lager", 'AU', 'lager', 4.0, '世界中で親しまれる軽快オージーラガー', 'フィッシュ＆チップス・BBQ'],
+            ['Carling', 'GB', 'lager', 4.0, '英国パブで圧倒的定番のライトラガー', 'サンデーロースト・パイ料理'],
+            ["John Smith's Extra Smooth", 'GB', 'ale', 3.6, 'クリーミーな泡立ちの英国定番ビター', 'シェパーズパイ・チェダーチーズ'],
+            ["Tennent's Lager", 'GB', 'lager', 4.0, 'スコットランドで絶大な人気を誇る黄金ラガー', 'ハギス・フィッシュ＆チップス'],
+            ['Newcastle Brown Ale', 'GB', 'ale', 4.7, 'ナッツとカラメル香る英国ブラウンエール', 'ローストビーフ・ソーセージロール'],
+            ["Fuller's London Pride", 'GB', 'ale', 4.7, 'ビスケットモルト香るロンドン代表エール', 'フィッシュ＆チップス・ミートパイ'],
+            ['Boddingtons Draught', 'GB', 'ale', 3.5, 'マンチェスター発のなめらかクリーミーエール', 'キッシュ・ローストチキン'],
+            ["Murphy's Irish Stout", 'IE', 'stout', 4.0, '苦味穏やかでまろやかなコーク産黒ビール', 'アイリッシュシチュー・スモークサーモン'],
+            ['Kilkenny Irish Cream Ale', 'IE', 'ale', 4.3, 'ルビー色の輝きと絹のような泡のエール', 'ローストラム・ブラウンブレッド'],
+            ["Smithwick's Irish Ale", 'IE', 'ale', 4.5, '1710年創業アイルランド最古のレッドエール', 'ビーフ＆ギネスパイ・熟成チェダー'],
+            ['Birra Moretti', 'IT', 'lager', 4.6, '口ひげ紳士が目印のイタリア食卓定番', 'ボロネーゼ・クアトロフォルマッジ'],
+            ['Birra Ichnusa', 'IT', 'lager', 4.7, 'サルデーニャ島の誇り・爽快イタリアンラガー', 'カラスミのパスタ・魚介フリット'],
+            ['Birra Menabrea Bionda', 'IT', 'lager', 4.8, 'アルプス湧水仕込みの上品ブロンドラガー', 'リゾット・プロシュート'],
+            ['Birrificio Angelo Poretti', 'IT', 'lager', 4.8, 'ホップの芳香が際立つ北イタリア名門', 'ラザニア・グリル野菜'],
+            ['Birra Messina', 'IT', 'lager', 4.7, 'シチリア発祥の軽やかでクリーンなラガー', 'アランチーニ・イワシのパスタ'],
+            ['Estrella Damm', 'ES', 'lager', 5.4, 'バルセロナ発・地中海料理に寄り添うラガー', 'パエリア・タパス盛り合わせ'],
+            ['Mahou Cinco Estrellas', 'ES', 'lager', 5.5, 'マドリードで愛される黄金5つ星ラガー', 'ハモンセラーノ・トルティージャ'],
+            ['San Miguel Especial', 'ES', 'lager', 5.4, '国際的に人気のバランス型スパニッシュラガー', 'アヒージョ・パタタスブラバス'],
+            ['Cruzcampo', 'ES', 'lager', 4.8, 'アンダルシアの太陽に映える超爽快キレ', 'ガスパチョ・イカのフリット'],
+            ['Alhambra Reserva 1925', 'ES', 'lager', 6.4, 'グラナダ発の濃醇キャラメルモルト名酒', 'イベリコ豚グリル・マンチェゴチーズ'],
+            ['Estrella Damm Inedit', 'ES', 'wheat', 4.8, '三つ星シェフ監修の華やか白ビール', 'カルパッチョ・白身魚のソテー'],
+            ['Voll-Damm Doble Malta', 'ES', 'lager', 7.2, 'ダブルモルトの力強いコクと濃厚さ', '牛ほほ肉煮込み・熟成チーズ'],
+            ['Super Bock', 'PT', 'lager', 5.2, 'ポルトガル国民に愛される芳醇ラガー', 'バカリャウ（干し鱈）料理・グリルチキン'],
+            ['Sagres', 'PT', 'lager', 5.0, '爽快ドライで魚介と相性抜群の定番ラガー', 'イワシの塩焼き・タコのグリル'],
+            ['Kronenbourg 1664', 'FR', 'lager', 5.0, 'アルザスホップが香るフランス代表ラガー', 'キッシュロレーヌ・ステーキフリット'],
+            ['Kronenbourg 1664 Blanc', 'FR', 'wheat', 5.0, 'ピーチ＆シトラス香る華やかフレンチ白ビール', 'サーモンマリネ・カマンベール'],
+            ['Fischer Tradition', 'FR', 'lager', 6.0, 'アルザス伝統のコク豊かなアンバー寄りラガー', 'シュークルート・タルトフランベ'],
+            ['Pelforth Blonde', 'FR', 'ale', 5.8, 'まろやかな麦芽の甘みを持つフレンチブロンド', 'クロックムッシュ・ローストチキン'],
+            ['Desperados', 'FR', 'lager', 5.9, 'テキーラフレーバーが弾ける爽快ラガー', 'ナチョス・スパイシーチキン'],
+            ['Amstel Bier', 'NL', 'lager', 5.0, 'アムステルダム発の穏やかで飲みやすい定番', 'クロケット・オランダチーズ'],
+            ['Grolsch Premium Pilsner', 'NL', 'lager', 5.0, '1615年創業の芳醇ホップピルスナー', 'ニシンの塩漬け・グリルソーセージ'],
+            ['Bavaria Pilsener', 'NL', 'lager', 5.0, '天然ミネラルウォーター仕込みの純粋ラガー', 'フライドフィッシュ・ポテト'],
+            ['Hertog Jan Pilsener', 'NL', 'lager', 5.1, 'リンブルフ州の名門が醸す豊かなモルト感', 'ビーフシチュー・熟成ゴーダ'],
+            ['La Trappe Tripel', 'NL', 'ale', 8.0, 'オランダ唯一のトラピスト修道院による芳醇エール', 'ローストポーク・ブルーチーズ'],
+            ['Brand Pilsener', 'NL', 'lager', 5.0, 'オランダ最古級の醸造所による本格ホップ苦味', 'ムール貝・ハードチーズ'],
+            ['Tuborg Grøn', 'DK', 'lager', 4.6, '緑のラベルでお馴染みの軽快デンマーク定番', 'ホットドッグ・スモーブロー'],
+            ['Faxe Premium', 'DK', 'lager', 5.0, '北欧の清冽な水で仕込むクリーンラガー', 'サーモングリル・ミートボール'],
+            ['Royal Export', 'DK', 'lager', 5.4, 'しっかりした麦芽コクのエクスポートラガー', 'ローストポーク・ポテト料理'],
+            ['Mikkeller Burst IPA', 'DK', 'ale', 5.5, 'ジューシーな柑橘ホップ弾ける北欧クラフトIPA', 'ハンバーガー・スパイシー料理'],
+            ['To Øl House of Pale', 'DK', 'ale', 5.5, 'コペンハーゲン発の華やかアロマペールエール', 'タコス・グリルチキン'],
+            ['Ringnes Pilsner', 'NO', 'lager', 4.7, 'ノルウェーを代表するクリアな北欧ピルスナー', 'スモークサーモン・エビのオープンサンド'],
+            ['Mack Øl (Isbjørn)', 'NO', 'lager', 4.5, '北極圏トロムソ発の爽快ノルウェーラガー', 'タラのグリル・シーフード'],
+            ['Aass Pilsner', 'NO', 'lager', 4.7, '1834年創業ノルウェー最古醸造所の伝統味', 'ミートケーキ・ゆでジャガイモ'],
+            ['Pripps Blå', 'SE', 'lager', 5.0, 'スウェーデンの夏を象徴する軽快ラガー', 'ザリガニ料理・スウェーデンミートボール'],
+            ['Norrlands Guld', 'SE', 'lager', 5.3, '北部ノールランドの自然を感じる澄んだキレ', 'ヘラジカ肉ロースト・サーモン'],
+            ['Mariestads Export', 'SE', 'lager', 5.3, '豊かなモルトコクが人気のスウェーデン銘酒', 'ニシンの酢漬け・グリルソーセージ'],
+            ['Falcon Export', 'SE', 'lager', 5.2, '1896年創業のバランスに優れた北欧ラガー', 'ローストチキン・ポテトグラタン'],
+            ['Karhu III', 'FI', 'lager', 4.6, '「熊」のロゴで親しまれるフィンランド国民酒', 'マッカラ（焼きソーセージ）・サーモンスープ'],
+            ['Koff', 'FI', 'lager', 4.5, '赤い缶でお馴染みヘルシンキ発の軽快ラガー', 'ミートボール・ライ麦パン'],
+            ['Lapin Kulta', 'FI', 'lager', 4.5, 'ラップランドの清らかな水仕込みのライトラガー', 'トナカイのソテー・白身魚'],
+            ['Sandels', 'FI', 'lager', 4.7, 'まろやかな麦芽感が愛されるフィンランド定番', 'スモークフィッシュ・グリル料理'],
+            ['Olvi Export', 'FI', 'lager', 5.2, '1878年創業の独立系老舗によるクリーンラガー', 'フライドポテト・ソーセージ'],
+            ['Żywiec Jasne Pełne', 'PL', 'lager', 5.6, '1856年創業ポーランドを代表する名門ラガー', 'ピエロギ・キエルバサ（ソーセージ）'],
+            ['Tyskie Gronie', 'PL', 'lager', 5.2, '優しいモルト甘みと心地よい苦味の国民的ビール', 'ビゴス・ローストポーク'],
+            ['Lech Premium', 'PL', 'lager', 5.0, 'ポズナン発のクリスプで爽快なピルスナー', 'グリルチキン・ポテトパンケーキ'],
+            ['Okocim Jasne Okocimskie', 'PL', 'lager', 5.5, '1845年創業の歴史ある黄金ラガー', 'カツレツ（コトレット）・ザワークラウト'],
+            ['Warka Classic', 'PL', 'lager', 5.2, '1478年ルーツの伝統を持つまろやかラガー', 'スモークチーズ・肉料理'],
+            ['Łomża Jasne', 'PL', 'lager', 5.7, '北東部ウォムジャ発の芳醇モルトラガー', 'グリルソーセージ・シチュー'],
+            ['Perła Chmielowa', 'PL', 'lager', 6.0, 'ルブリン産ホップが香る爽快ピルスナー', '焼き鳥・フライドチキン'],
+            ['Gösser Märzen', 'AT', 'lager', 5.2, 'アルプスの恵みを感じるオーストリア定番メルツェン', 'ヴィーナー・シュニッツェル'],
+            ['Stiegl-Goldbräu', 'AT', 'lager', 5.0, '1492年創業ザルツブルクが誇る黄金ラガー', 'ケーゼクライナー・プレッツェル'],
+            ['Ottakringer Helles', 'AT', 'lager', 5.0, '音楽の都ウィーンの食卓に寄り添う淡色ラガー', 'ターフェルシュピッツ・ソーセージ'],
+            ['Zipfer Urtyp', 'AT', 'lager', 5.4, '自然ホップのフレッシュな香りが際立つ銘酒', 'ローストポーク・ポテトサラダ'],
+            ['Puntigamer', 'AT', 'lager', 5.1, 'グラーツ発の親しみやすく爽快なラガー', 'グリルチキン・フライドポテト'],
+            ['Feldschlösschen Original', 'CH', 'lager', 4.8, 'お城の醸造所が誇るスイス代表ラガー', 'チーズフォンデュ・ラクレット'],
+            ['Cardinal Blonde', 'CH', 'lager', 4.8, 'フリブール発祥の軽やかでクリーンなラガー', 'ロスティ・ソーセージ'],
+            ['Appenzeller Quöllfrisch', 'CH', 'wheat', 4.8, 'アルプス湧水仕込みの自然な濁りの銘酒', 'アッペンツェラーチーズ・肉料理'],
+            ['Zlatý Bažant', 'SK', 'lager', 4.7, '「黄金のキジ」の名を持つスロバキア代表', 'ブリンゾヴェー・ハルシュキ'],
+            ['Dreher Classic', 'HU', 'lager', 5.0, '1854年創業ブダペストを代表する名門ラガー', 'グヤーシュ・パプリカチキン'],
+            ['Borsodi', 'HU', 'lager', 4.5, 'クセがなくスッキリ飲めるハンガリー定番', 'ランゴシュ・グリルソーセージ'],
+            ['Soproni', 'HU', 'lager', 4.5, '西部ショプロン発祥の爽快ライトラガー', 'ローストダック・ポテト料理'],
+            ['Ursus Premium', 'RO', 'lager', 5.0, '熊の紋章で親しまれるルーマニア王道ピルス', 'ミティテイ（ひき肉グリル）・サルマーレ'],
+            ['Timișoreana', 'RO', 'lager', 5.0, '1718年創業ルーマニア最古の歴史を誇るラガー', 'ママリガ・グリルポーク'],
+            ['Ciuc Premium', 'RO', 'lager', 5.0, 'カルパチア山脈の清らかな水で仕込む爽快味', 'ソーセージ・チーズ盛り合わせ'],
+            ['Загорка (Zagorka)', 'BG', 'lager', 5.0, '1902年誕生ブルガリアを代表する定番ラガー', 'ショプスカサラダ・ケバプチェ'],
+            ['Каменица (Kamenitza)', 'BG', 'lager', 4.4, '1881年創業プロヴディフ発の老舗ラガー', 'グリルチキン・白チーズ'],
+            ['Шуменско (Shumensko)', 'BG', 'lager', 4.8, 'シュメン発のまろやかな麦芽感の伝統銘柄', 'カヴァルマ・焼き野菜'],
+            ['Ožujsko Pivo', 'HR', 'lager', 5.0, 'ザグレブ発クロアチアで最も愛されるラガー', 'チェヴァプチチ・アドリア海シーフード'],
+            ['Karlovačko', 'HR', 'lager', 5.0, '1854年創業カルロヴァツの芳醇ピルスナー', 'イカのグリル・生ハム'],
+            ['Jelen Pivo', 'RS', 'lager', 4.6, '雄鹿のロゴでお馴染みセルビア国民的ラガー', 'プリェスカヴィツァ・グリル肉'],
+            ['Lav Pivo', 'RS', 'lager', 4.5, '「ライオン」の名を持つキレのあるセルビア定番', 'ケバブ・ローストポーク'],
+            ['Mythos', 'GR', 'lager', 4.7, 'ギリシャ神話の名を冠する地中海リゾート定番', 'スブラキ・グリークサラダ'],
+            ['Alfa', 'GR', 'lager', 5.0, '1961年誕生ギリシャで広く親しまれるピルス', 'ムサカ・タコのグリル'],
+            ['Fix Hellas', 'GR', 'lager', 5.0, '1864年創業ギリシャ最古級の伝統ラガー', 'ギロピタ・フェタチーズ'],
+            ['Efes Pilsener', 'TR', 'lager', 5.0, 'トルコを代表する軽快でクリアなピルスナー', 'ドネルケバブ・ラフマジュン'],
+            ['Bomonti Filtresiz', 'TR', 'wheat', 4.8, 'イスタンブール老舗由来の柔らかな無濾過ビール', 'メゼ（前菜）・グリルフィッシュ'],
+            ['Tuborg Gold (Turkey)', 'TR', 'lager', 5.0, 'トルコ国内で絶大な人気を誇る麦芽100%ラガー', 'アダナケバブ・ピデ'],
+            ['Балтика №3 (Baltika No. 3)', 'RU', 'lager', 4.8, 'サンクトペテルブルク発クラシックラガー', 'ペリメニ・シャシリク'],
+            ['Оболонь Світле (Obolon)', 'UA', 'lager', 4.5, 'キーウの名門オボロンが醸す爽快黄金ラガー', 'ボルシチ・ヴァレニキ'],
+            ['Львівське 1715 (Lvivske)', 'UA', 'lager', 4.7, '1715年創業古都リヴィウの歴史を継ぐ定番', 'チキンキエフ・ポテトパンケーキ'],
+            ['Чернігівське (Chernihivske)', 'UA', 'lager', 4.8, '穏やかな苦味とスッキリ後味の人気銘柄', 'サーロ・グリルソーセージ'],
+            ['Švyturys Ekstra', 'LT', 'lager', 5.2, 'バルト海沿岸クライペダ発の国際受賞ラガー', 'ツェペリナイ・スモークチーズ'],
+            ['Kalnapilis Original', 'LT', 'lager', 5.0, '1902年創業リトアニア老舗のバランスピルス', '黒パンのガーリックトースト'],
+            ['Saku Originaal', 'EE', 'lager', 4.7, '1820年創業エストニアを代表する爽快ピルス', 'スモークフィッシュ・ポークロースト'],
+            ['A. Le Coq Premium', 'EE', 'lager', 4.7, 'タルトゥの老舗が醸す王室御用達ルーツのラガー', 'グリルソーセージ・ザワークラウト'],
+            ['Aldaris Gaišais', 'LV', 'lager', 5.0, 'リガ発ラトビアを代表するクラシックラガー', '燻製ニシン・ライ麦パン'],
+            ['Cēsu Premium', 'LV', 'lager', 5.2, '1590年ルーツの北欧最古級醸造所による銘酒', 'ポークソテー・ハードチーズ'],
+            ['Blue Moon Belgian White', 'US', 'wheat', 5.4, 'オレンジスライスを添える全米No.1白ビール', 'グリルシュリンプ・サラダ'],
+            ['Samuel Adams Boston Lager', 'US', 'lager', 5.0, 'ボストン発・豊かなモルトと気品ある苦味', 'クラムチャウダー・ロブスターロール'],
+            ['Sierra Nevada Pale Ale', 'US', 'ale', 5.6, 'カスケードホップ香る米クラフトの原点', 'チェダーチーズバーガー・BBQ'],
+            ['Lagunitas IPA', 'US', 'ale', 6.2, 'カリフォルニア発の濃厚ホップ＆キャラメル感', 'スパイシーウイング・ナチョス'],
+            ['Yuengling Traditional Lager', 'US', 'lager', 4.5, '1829年創業アメリカ最古の醸造所による琥珀ラガー', 'フィリーチーズステーキ・リブ'],
+            ['Pabst Blue Ribbon (PBR)', 'US', 'lager', 4.7, '1844年創業アメリカンカルチャーの象徴ラガー', 'ホットドッグ・フライドチキン'],
+            ['Miller High Life', 'US', 'lager', 4.6, '「ビールのシャンパン」と称される爽快キレ', 'フライドポテト・ハンバーガー'],
+            ['Modelo Negra', 'MX', 'stout', 5.4, 'ロースト麦芽の甘みとコクのミュンヘン風濃色', 'カルネアサダ・モーレ料理'],
+            ['Bohemia Clásica', 'MX', 'lager', 4.7, 'メキシコ最高峰と評される芳醇ピルスナー', 'セビーチェ・グリルシーフード'],
+            ['Molson Canadian', 'CA', 'lager', 5.0, '清冽なカナダの水で仕込むクリーンラガー', 'プーティン・メープルベーコン'],
+            ['Labatt Blue', 'CA', 'lager', 5.0, '爽やかなホップ香と軽快ボディのカナダ定番', 'バッファローウィング・バーガー'],
+            ['Moosehead Lager', 'CA', 'lager', 5.0, '1867年創業カナダ最古の独立系老舗ラガー', 'サーモングリル・フィッシュ＆チップス'],
+            ['Quilmes Clásica', 'AR', 'lager', 4.9, '1890年誕生アルゼンチン国民的アサードの相棒', 'アサード（牛肉BBQ）・エンパナーダ'],
+            ['Patagonia Amber Lager', 'AR', 'lager', 4.5, '香ばしカラメルモルトのパタゴニア産アンバー', 'ラム肉のグリル・プロヴォローネ'],
+            ['Cusqueña Dorada', 'PE', 'lager', 5.0, '麦芽100%の黄金コクを持つアンデスの銘酒', 'セビーチェ・アンティクーチョ'],
+            ['Pilsen Callao', 'PE', 'lager', 5.0, '1863年創業ペルー最古級の歴史を誇るピルス', 'パパ・ア・ラ・ワンカイーナ'],
+            ['Club Colombia Dorada', 'CO', 'lager', 4.7, '厳選麦芽の上品なコクと爽やかな苦味', 'バンデハ・パイサ・焼きバナナ'],
+            ['Poker', 'CO', 'lager', 4.0, 'クセがなく親しみやすいコロンビア国民的ラガー', 'エンパナーダ・フライドチキン'],
+            ['Presidente', 'DO', 'lager', 5.0, 'カリブ海を代表するキンキンに冷やして旨いピルス', 'トストーネス・グリルシーフード'],
+            ['Victoria Bitter (VB)', 'AU', 'lager', 4.9, '力強い苦味とキレを誇るオージー国民的ラガー', 'ミートパイ・オージービーフBBQ'],
+            ['Coopers Pale Ale', 'AU', 'ale', 4.5, '瓶内二次発酵のフルーティーな濁り名門エール', 'フィッシュ＆チップス・ローストチキン']
+        ];
 
-                    const liquidColor = isStout ? '#18181b' : isWheat ? '#f59e0b' : isAle ? '#d97706' : '#eab308';
-                    const liquidHighlight = isStout ? '#451a03' : isWheat ? '#fde68a' : isAle ? '#fbbf24' : '#fef08a';
-                    const bottleColor = isStout ? '#1c1917' : ((c.rank + idx) % 3 === 0 ? '#14532d' : '#451a03');
-                    const glassType = isWheat ? 'weizen' : isAle ? 'tulip' : isStout ? 'pint' : ((c.rank + idx) % 2 === 0 ? 'mug' : 'pilsner');
-                    const labelAccents = ['#dc2626', '#0284c7', '#b45309', '#15803d', '#eab308'];
-                    const accent = labelAccents[(c.rank + idx) % labelAccents.length];
+        // 200銘柄データの構築
+        function buildTop200Beers() {
+            return RAW_TOP_200.map((entry, idx) => {
+                const rank = idx + 1;
+                const [nativeName, countryCode, styleCategory, abv, flavorTag, pairing] = entry;
+                const c = COUNTRIES[countryCode];
+                const isStout = styleCategory === 'stout';
+                const isWheat = styleCategory === 'wheat';
+                const isAle = styleCategory === 'ale';
 
-                    // SVGラベル用の短い英数字バッジ生成
-                    const asciiMatch = nativeName.match(/[A-Za-z0-9']+/g);
-                    const labelText = asciiMatch ? asciiMatch[0].toUpperCase().slice(0, 9) : `NO.${c.rank}`;
+                const liquidColor = isStout ? '#18181b' : isWheat ? '#f59e0b' : isAle ? '#d97706' : '#eab308';
+                const liquidHighlight = isStout ? '#451a03' : isWheat ? '#fde68a' : isAle ? '#fbbf24' : '#fef08a';
+                const bottleColor = isStout ? '#1c1917' : (rank % 3 === 0 ? '#14532d' : '#451a03');
+                const glassType = isWheat ? 'weizen' : isAle ? 'tulip' : isStout ? 'pint' : (rank % 2 === 0 ? 'mug' : 'pilsner');
+                const labelAccents = ['#dc2626', '#0284c7', '#d97706', '#15803d', '#eab308'];
+                const accent = labelAccents[rank % labelAccents.length];
 
-                    list.push({
-                        id: `c${c.rank}-b${idx + 1}`,
-                        rank: c.rank,
-                        nativeCountry: c.nativeCountry,
-                        jpCountry: c.jpCountry,
-                        flag: c.flag,
-                        region: c.region,
-                        nativeName,
-                        styleCategory,
-                        styleLabel: STYLE_LABELS[styleCategory],
-                        abv,
-                        flavorTag,
-                        shortNote,
-                        visual: {
-                            bottleColor,
-                            bottleType: isWheat ? 'weizen' : isStout ? 'stubby' : 'standard',
-                            liquidColor,
-                            liquidHighlight,
-                            foamColor: isStout ? '#e7d5c0' : '#ffffff',
-                            glassType,
-                            labelBg: '#fefce8',
-                            labelAccent: accent,
-                            labelText,
-                            labelSub: `${abv.toFixed(1)}%`,
-                            labelTextColor: '#0f172a',
-                            isCloudy: isWheat
-                        }
-                    });
-                });
-            }
-            return list;
+                const asciiMatch = nativeName.match(/[A-Za-z0-9']+/g);
+                const labelText = asciiMatch ? asciiMatch[0].toUpperCase().slice(0, 8) : `#${rank}`;
+
+                return {
+                    id: `top200-${rank}`,
+                    rank,
+                    nativeName,
+                    countryCode,
+                    flag: c.flag,
+                    countryLabel: c.label,
+                    region: c.region,
+                    styleCategory,
+                    styleLabel: STYLE_LABELS[styleCategory],
+                    abv,
+                    flavorTag,
+                    pairing,
+                    visual: {
+                        bottleColor,
+                        bottleType: isWheat ? 'weizen' : isStout ? 'stubby' : 'standard',
+                        liquidColor,
+                        liquidHighlight,
+                        foamColor: isStout ? '#e7d5c0' : '#ffffff',
+                        glassType,
+                        labelBg: '#fefce8',
+                        labelAccent: accent,
+                        labelText,
+                        labelSub: `${abv.toFixed(1)}%`,
+                        labelTextColor: '#0f172a',
+                        isCloudy: isWheat
+                    }
+                };
+            });
         }
 
-        const BEERS_DATA = buildAll150Beers();
+        const BEERS_DATA = buildTop200Beers();
 
         // ==========================================
-        // 2. 状態管理 & LocalStorage
+        // 2. 状態管理 & LocalStorage (world_beer_suga_atlas_top200_v1)
         // ==========================================
-        const STORAGE_KEY = 'world_beer_suga_atlas_v2_drank_ids';
+        const STORAGE_KEY = 'world_beer_suga_atlas_top200_v1';
         let drankIds = new Set();
 
         let currentRegion = 'all';
         let currentStyle = 'all';
+        let onlyDrank = false;
 
         function loadProgress() {
             try {
-                const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('world_beer_suga_atlas_drank_ids');
+                const saved = localStorage.getItem(STORAGE_KEY);
                 if (saved) {
                     const parsed = JSON.parse(saved);
                     if (Array.isArray(parsed)) {
@@ -795,9 +744,9 @@
         }
 
         // ==========================================
-        // 4. UIレンダリング & フィルタリング（リージョン & 4種類のビアスタイル）
+        // 4. UIレンダリング & フィルタリング（TOP 200 1列ランキング）
         // ==========================================
-        const beerGridEl = document.getElementById('beer-grid');
+        const beerListEl = document.getElementById('beer-list');
         const emptyStateEl = document.getElementById('empty-state');
         const resultCountEl = document.getElementById('result-count');
 
@@ -807,112 +756,84 @@
                 case 'ale': return 'bg-orange-500/15 text-orange-300 border-orange-500/35';
                 case 'wheat': return 'bg-yellow-200/15 text-yellow-200 border-yellow-200/35';
                 case 'stout': return 'bg-purple-400/15 text-purple-200 border-purple-400/35';
-                default: return 'bg-slate-700/40 text-slate-300 border-slate-600';
+                default: return 'bg-stone-700/40 text-stone-300 border-stone-600';
             }
+        }
+
+        function getRankBadgeStyle(rank) {
+            if (rank === 1) return 'bg-gradient-to-br from-yellow-300 via-amber-400 to-amber-600 text-pub-950 border border-yellow-200/80 shadow';
+            if (rank === 2) return 'bg-gradient-to-br from-slate-200 via-slate-300 to-slate-500 text-pub-950 border border-white/70';
+            if (rank === 3) return 'bg-gradient-to-br from-amber-600 via-orange-700 to-amber-900 text-amber-100 border border-amber-400/50';
+            if (rank <= 10) return 'bg-amber-500/15 text-amber-300 border border-amber-500/40';
+            return 'bg-pub-950/90 text-stone-400 border border-stone-800';
         }
 
         function getFilteredBeers() {
             return BEERS_DATA.filter(beer => {
                 if (currentRegion !== 'all' && beer.region !== currentRegion) return false;
                 if (currentStyle !== 'all' && beer.styleCategory !== currentStyle) return false;
+                if (onlyDrank && !drankIds.has(beer.id)) return false;
                 return true;
             });
         }
 
-        function renderBeerCards() {
+        function renderBeerList() {
             const filtered = getFilteredBeers();
-            resultCountEl.innerHTML = `全 <span class="text-amber-400 font-bold">${filtered.length}</span> 銘柄を表示中 <span class="text-slate-500">（50ヶ国・150種）</span>`;
+            resultCountEl.innerHTML = `全 <span class="text-amber-400 font-bold">${filtered.length}</span> 銘柄を表示中 <span class="text-stone-500">（売れ筋 TOP 200）</span>`;
 
             if (filtered.length === 0) {
-                beerGridEl.innerHTML = '';
+                beerListEl.innerHTML = '';
                 emptyStateEl.classList.remove('hidden');
                 return;
             }
 
             emptyStateEl.classList.add('hidden');
 
-            // 国ごとにグループ化
-            const groupedByCountry = [];
-            const map = new Map();
-            filtered.forEach(beer => {
-                if (!map.has(beer.rank)) {
-                    const group = {
-                        rank: beer.rank,
-                        nativeCountry: beer.nativeCountry,
-                        jpCountry: beer.jpCountry,
-                        flag: beer.flag,
-                        beers: []
-                    };
-                    map.set(beer.rank, group);
-                    groupedByCountry.push(group);
-                }
-                map.get(beer.rank).beers.push(beer);
-            });
-
-            beerGridEl.innerHTML = groupedByCountry.map(group => {
-                const countryTitle = group.jpCountry
-                    ? `${group.nativeCountry} <span class="text-slate-400 font-normal text-xs">/ ${group.jpCountry}</span>`
-                    : `${group.nativeCountry}`;
-
-                const rowsHtml = group.beers.map(beer => {
-                    const isDrank = drankIds.has(beer.id);
-                    const badgeClass = getStyleBadgeColor(beer.styleCategory);
-
-                    return `
-                    <article data-id="${beer.id}" class="beer-row rounded-xl border ${isDrank ? 'border-amber-500/65 shadow-amber-glow' : 'border-slate-800/90'} cursor-pointer">
-                        <!-- 左：36x44px カスタムSVGボトル＆グラスサムネイル -->
-                        <div class="beer-thumb flex items-center justify-center rounded-lg bg-pub-950/80 border border-slate-800/80 p-0.5">
-                            ${generateBeerIllustrationSVG(beer, false)}
-                        </div>
-
-                        <!-- 中央：現地語ビール名 ＋ 4分類ビアスタイルバッジ＆ABV・1タグ -->
-                        <div class="beer-info">
-                            <h3 class="beer-native-title text-slate-100">
-                                ${beer.nativeName}
-                            </h3>
-                            <div class="mt-1 flex items-center gap-1.5 flex-wrap">
-                                <span class="beer-style-pill font-bold border ${badgeClass}">
-                                    ${beer.styleLabel}
-                                </span>
-                                <span class="text-[11px] text-slate-400 truncate">
-                                    ABV ${beer.abv.toFixed(1)}% · ${beer.flavorTag}
-                                </span>
-                            </div>
-                        </div>
-
-                        <!-- 右：スマホ画面幅内に必ず収まる「飲んだ！」ピルボタン -->
-                        <button type="button" data-toggle-drank="${beer.id}"
-                            class="toggle-drank-btn drank-pill-btn rounded-full font-bold transition-all border ${
-                                isDrank
-                                ? 'bg-amber-500 hover:bg-amber-400 text-pub-950 border-amber-400 shadow'
-                                : 'bg-pub-800 hover:bg-pub-700 text-slate-200 border-slate-700'
-                            }">
-                            ${isDrank ? '✓ 飲んだ' : '飲んだ！'}
-                        </button>
-                    </article>
-                    `;
-                }).join('');
+            beerListEl.innerHTML = filtered.map(beer => {
+                const isDrank = drankIds.has(beer.id);
+                const badgeClass = getStyleBadgeColor(beer.styleCategory);
+                const rankClass = getRankBadgeStyle(beer.rank);
 
                 return `
-                <section class="bg-pub-900/50 border border-slate-800/80 rounded-2xl p-2.5 sm:p-3">
-                    <!-- 現地語表記の国ヘッダー -->
-                    <div class="flex items-center justify-between gap-2 pb-1.5 mb-2 border-b border-slate-800/80 px-1">
-                        <div class="flex items-center gap-2 min-w-0">
-                            <span class="text-base leading-none shrink-0">${group.flag}</span>
-                            <h2 class="text-xs sm:text-sm font-bold text-slate-100 truncate">
-                                ${countryTitle}
-                            </h2>
-                        </div>
-                        <span class="text-[10px] font-mono text-slate-500 shrink-0">
-                            #${group.rank}
-                        </span>
+                <article data-id="${beer.id}" class="beer-row rounded-xl border ${isDrank ? 'border-emerald-500/60 shadow-amber-glow' : 'border-stone-800/95'} cursor-pointer">
+                    <!-- 1. 順位バッジ (#1 〜 #200) -->
+                    <span class="rank-badge ${rankClass}">#${beer.rank}</span>
+
+                    <!-- 2. カスタムSVGボトル＆グラス (42x50px) -->
+                    <div class="beer-thumb flex items-center justify-center rounded-lg bg-pub-950/85 border border-stone-800/80 p-0.5">
+                        ${generateBeerIllustrationSVG(beer, false)}
                     </div>
 
-                    <!-- 1列コンパクト垂直リスト -->
-                    <div class="beer-list-1col">
-                        ${rowsHtml}
+                    <!-- 3. 現地語ビール名 ＋ 国旗・国名 ＋ ビアスタイル(4分類)・ABV・フレーバー -->
+                    <div class="beer-info">
+                        <div class="flex items-baseline gap-1.5 flex-wrap">
+                            <h2 class="beer-native-title text-stone-100">
+                                ${beer.nativeName}
+                            </h2>
+                            <span class="text-[11px] font-medium text-stone-400 shrink-0">
+                                ${beer.flag} ${beer.countryLabel}
+                            </span>
+                        </div>
+                        <div class="mt-1 flex items-center gap-1.5 flex-wrap">
+                            <span class="beer-style-pill font-bold border ${badgeClass}">
+                                ${beer.styleLabel}
+                            </span>
+                            <span class="text-[11px] text-stone-400 truncate">
+                                ABV ${beer.abv.toFixed(1)}% · ${beer.flavorTag}
+                            </span>
+                        </div>
                     </div>
-                </section>
+
+                    <!-- 4. 右端：「飲んだ！」ピルボタン -->
+                    <button type="button" data-toggle-drank="${beer.id}"
+                        class="toggle-drank-btn drank-pill-btn rounded-full font-bold transition-all border ${
+                            isDrank
+                            ? 'bg-emerald-500 hover:bg-emerald-400 text-pub-950 border-emerald-400 shadow'
+                            : 'bg-pub-800 hover:bg-pub-700 text-stone-200 border-stone-700'
+                        }">
+                        ${isDrank ? '✓ 飲んだ' : '飲んだ！'}
+                    </button>
+                </article>
                 `;
             }).join('');
         }
@@ -925,7 +846,8 @@
             const count = drankIds.size;
             const percent = Math.round((count / total) * 100);
 
-            document.getElementById('progress-text').textContent = `${count}/${total} (${percent}%)`;
+            document.getElementById('progress-text').textContent = `${count} / ${total} 飲んだ`;
+            document.getElementById('progress-percent').textContent = `${percent}%`;
             document.getElementById('progress-bar').style.width = `${percent}%`;
         }
 
@@ -946,18 +868,18 @@
 
             if (drankIds.has(beerId)) {
                 drankIds.delete(beerId);
-                showToast(`「${beer.nativeName}」を解除しました`);
+                showToast(`#${beer.rank}「${beer.nativeName}」を解除しました`);
             } else {
                 drankIds.add(beerId);
-                showToast(`「${beer.nativeName}」を記録しました！`);
+                showToast(`#${beer.rank}「${beer.nativeName}」を記録しました！`);
             }
 
             saveProgress();
-            renderBeerCards();
+            renderBeerList();
         }
 
         // ==========================================
-        // 6. シンプル詳細モーダル
+        // 6. テイスティング詳細モーダル
         // ==========================================
         const modalEl = document.getElementById('beer-modal');
         const modalBodyEl = document.getElementById('modal-body');
@@ -968,19 +890,24 @@
 
             const isDrank = drankIds.has(beer.id);
             const badgeClass = getStyleBadgeColor(beer.styleCategory);
-            const countryDisplay = beer.jpCountry
-                ? `${beer.flag} ${beer.nativeCountry} / ${beer.jpCountry}`
-                : `${beer.flag} ${beer.nativeCountry}`;
+
+            // スタイルとABVから味わいバー（苦味・コク・香り）を算出
+            const bitterness = beer.styleCategory === 'ale' ? 85 : beer.styleCategory === 'stout' ? 70 : beer.styleCategory === 'wheat' ? 30 : 50;
+            const bodyScore = beer.styleCategory === 'stout' ? 90 : beer.styleCategory === 'ale' ? 75 : beer.styleCategory === 'wheat' ? 60 : Math.min(85, Math.round(beer.abv * 11));
+            const aroma = beer.styleCategory === 'ale' || beer.styleCategory === 'wheat' ? 88 : beer.styleCategory === 'stout' ? 78 : 55;
 
             modalBodyEl.innerHTML = `
                 <div class="flex flex-col items-center text-center space-y-4">
-                    <div class="w-36 h-40 flex items-center justify-center bg-pub-950/80 border border-slate-800 rounded-2xl p-2">
+                    <div class="w-36 h-40 flex items-center justify-center bg-pub-950/90 border border-stone-800 rounded-2xl p-2 relative">
+                        <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md text-xs font-extrabold bg-amber-500 text-pub-950">
+                            #${beer.rank}
+                        </span>
                         ${generateBeerIllustrationSVG(beer, true)}
                     </div>
 
                     <div class="space-y-1.5 w-full">
-                        <div class="inline-flex items-center gap-1.5 bg-pub-800 border border-slate-700 px-3 py-1 rounded-full text-xs font-semibold text-slate-200">
-                            ${countryDisplay}
+                        <div class="inline-flex items-center gap-1.5 bg-pub-800 border border-stone-700 px-3 py-1 rounded-full text-xs font-semibold text-stone-200">
+                            ${beer.flag} ${beer.countryLabel} · 世界売れ筋 #${beer.rank}
                         </div>
                         <h2 class="text-xl font-extrabold text-white leading-snug break-words px-2">
                             ${beer.nativeName}
@@ -995,15 +922,41 @@
                         </div>
                     </div>
 
-                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed bg-pub-950/70 border border-slate-800 rounded-xl p-3.5 w-full">
-                        ${beer.shortNote}
-                    </p>
+                    <div class="w-full bg-pub-950/80 border border-stone-800 rounded-xl p-3.5 text-left space-y-2.5">
+                        <p class="text-xs sm:text-sm text-stone-200 font-medium text-center pb-1 border-b border-stone-800">
+                            ${beer.flavorTag}
+                        </p>
+                        <div class="space-y-1.5 text-[11px]">
+                            <div class="flex items-center gap-2">
+                                <span class="w-12 text-stone-400 shrink-0">苦味</span>
+                                <div class="flex-1 h-1.5 bg-pub-800 rounded-full overflow-hidden">
+                                    <div class="h-full bg-amber-400 rounded-full" style="width: ${bitterness}%"></div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-12 text-stone-400 shrink-0">コク</span>
+                                <div class="flex-1 h-1.5 bg-pub-800 rounded-full overflow-hidden">
+                                    <div class="h-full bg-amber-500 rounded-full" style="width: ${bodyScore}%"></div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-12 text-stone-400 shrink-0">香り</span>
+                                <div class="flex-1 h-1.5 bg-pub-800 rounded-full overflow-hidden">
+                                    <div class="h-full bg-emerald-400 rounded-full" style="width: ${aroma}%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pt-1.5 border-t border-stone-800/80 flex items-center justify-between text-xs">
+                            <span class="text-stone-400">おすすめペアリング</span>
+                            <span class="text-amber-300 font-semibold">${beer.pairing}</span>
+                        </div>
+                    </div>
 
                     <button type="button" id="modal-drank-btn" data-id="${beer.id}"
                         class="w-full py-3 px-4 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 border ${
                             isDrank
-                            ? 'bg-amber-500 hover:bg-amber-400 text-pub-950 border-amber-400 shadow-amber-glow'
-                            : 'bg-pub-800 hover:bg-pub-700 text-slate-100 border-slate-600'
+                            ? 'bg-emerald-500 hover:bg-emerald-400 text-pub-950 border-emerald-400 shadow'
+                            : 'bg-pub-800 hover:bg-pub-700 text-stone-100 border-stone-600'
                         }">
                         <span>${isDrank ? '✓ 飲んだ！記録済み（解除する）' : '＋ このビールを飲んだ！'}</span>
                     </button>
@@ -1032,9 +985,9 @@
         function setupEventListeners() {
             const regionSelect = document.getElementById('region-select');
             const styleSelect = document.getElementById('style-select');
+            const onlyDrankBtn = document.getElementById('only-drank-btn');
 
-            // 行クリック & 「飲んだ！」ボタン
-            beerGridEl.addEventListener('click', (e) => {
+            beerListEl.addEventListener('click', (e) => {
                 const toggleBtn = e.target.closest('.toggle-drank-btn');
                 if (toggleBtn) {
                     e.stopPropagation();
@@ -1047,32 +1000,37 @@
                 }
             });
 
-            // リージョンセレクト変更
             regionSelect.addEventListener('change', (e) => {
                 currentRegion = e.target.value;
-                renderBeerCards();
+                renderBeerList();
             });
 
-            // ビアスタイル（4種）セレクト変更
             styleSelect.addEventListener('change', (e) => {
                 currentStyle = e.target.value;
-                renderBeerCards();
+                renderBeerList();
             });
 
-            // フィルターリセット
+            onlyDrankBtn.addEventListener('click', () => {
+                onlyDrank = !onlyDrank;
+                onlyDrankBtn.className = onlyDrank
+                    ? 'text-[11px] font-bold px-2.5 py-1 rounded-full border border-emerald-400 bg-emerald-500 text-pub-950 transition-colors'
+                    : 'text-[11px] font-bold px-2.5 py-1 rounded-full border border-stone-700 bg-pub-850 text-stone-300 hover:border-emerald-500/60 transition-colors';
+                renderBeerList();
+            });
+
             document.getElementById('reset-filters-btn').addEventListener('click', () => {
                 currentRegion = 'all';
                 currentStyle = 'all';
+                onlyDrank = false;
                 regionSelect.value = 'all';
                 styleSelect.value = 'all';
-                renderBeerCards();
+                onlyDrankBtn.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full border border-stone-700 bg-pub-850 text-stone-300 hover:border-emerald-500/60 transition-colors';
+                renderBeerList();
             });
 
-            // モーダル閉じる
             document.getElementById('close-modal-btn').addEventListener('click', closeBeerModal);
             document.getElementById('modal-backdrop').addEventListener('click', closeBeerModal);
 
-            // 進捗リセットダイアログ
             const confirmDialog = document.getElementById('confirm-dialog');
             function closeConfirmDialog() {
                 confirmDialog.classList.add('hidden');
@@ -1092,7 +1050,7 @@
             document.getElementById('confirm-reset-btn').addEventListener('click', () => {
                 drankIds.clear();
                 saveProgress();
-                renderBeerCards();
+                renderBeerList();
                 closeConfirmDialog();
                 showToast('テイスティング記録をリセットしました');
             });
@@ -1111,7 +1069,7 @@
         window.addEventListener('DOMContentLoaded', () => {
             loadProgress();
             updateProgressUI();
-            renderBeerCards();
+            renderBeerList();
             setupEventListeners();
         });
     </script>
